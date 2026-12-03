@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Headcount">
-  <rect width="64" height="64" rx="14" fill="#9b6bff"/>
-  <g stroke="#ffffff" stroke-width="4.5" stroke-linecap="round">
-    <path d="M20 16V48M28 16V48M36 16V48M44 16V48"/>
-  </g>
-  <path d="M13 41L51 23" stroke="#f5b335" stroke-width="5" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Headcount"><rect width="64" height="64" rx="14" fill="#1e1036"/><g stroke="#7b3fe4" stroke-width="4.5" stroke-linecap="round"><path d="M20 16V48M28 16V48M36 16V48M44 16V48"/></g><path d="M13 41L51 23" stroke="#f5b400" stroke-width="5" stroke-linecap="round"/></svg>
