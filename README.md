@@ -37,7 +37,10 @@ Use **Reset demo** at the bottom of the page to start fresh.
 - One-tap In / Maybe / Out, and a live headcount that warns when you're short or missing a specialist (no goalie, no front row, no catcher…)
 - Coloured tally of who's in, maybe, out and hasn't replied
 - **Live scoring:** tap as goals and tries happen, and the final score and stats fill themselves in
-- Lineup builder (hockey lines, rugby 1–15, soccer XI, baseball field positions and batting order)
+- Lineups drawn on the real playing surface (rink, pitch, court, field or diamond). Pick a formation (soccer 4-4-2, 4-3-3, 3-5-2, 4-2-3-1, 5-3-2; rugby 15s/10s/7s; and more), or go Custom for exhibitions: drag players anywhere and add or rename spots. Hockey shows each line and D pair on the ice. Baseball keeps its batting order
+- One big "I'm in" button on phones, with a ring that fills as the team says yes
+- On a laptop the Game tab spreads out: the season down the left, standings and leaders down the right
+- A light/dark switch next to the team name
 - Your own home and away jersey colours, with a clash warning against the other team's
 - Guest players for one night, MVP vote open to the whole roster
 - Rides board, beer duty rotation, chirp board, goalie/keeper/pitching rotation

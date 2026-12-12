@@ -585,6 +585,71 @@ body{padding-top:env(safe-area-inset-top)}
   [data-theme=light] .botnav{background:rgba(255,255,255,.9);border-color:rgba(90,50,180,.14);box-shadow:0 10px 28px rgba(50,25,110,.18)}
   [data-theme=light] .botnav button.on{background:rgba(122,75,217,.12)}
 }
+
+/* ---- round 12: redesign ---- */
+:root{--fline:#3a4a70;--fline2:rgba(170,190,225,.55);--ice:#161d33;--grass:#12301f;--wood:#2a1f16}
+[data-theme=light]{--fline:#b8c6dc;--fline2:rgba(60,90,140,.45);--ice:#eef4fb;--grass:#e3f2e5;--wood:#f6ead9}
+.themebtn{display:grid;place-items:center}.themebtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* one big button */
+.ringzone{display:flex;flex-direction:column;align-items:center;margin:14px 0 6px}
+.ringwrap{position:relative;width:220px;height:220px}.ringwrap svg{position:absolute;inset:0;width:100%;height:100%}
+.ringwrap .rbg{fill:none;stroke:var(--line);stroke-width:12}.ringwrap .rfg{fill:none;stroke:var(--green);stroke-width:12;stroke-linecap:round;transition:stroke-dasharray .4s}
+.ringbtn{position:absolute;inset:22px;border-radius:50%;border:0;background:var(--violet);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 14px 36px rgba(123,63,228,.4);cursor:pointer}
+.ringbtn b{font-size:30px;font-weight:800}.ringbtn small{font-size:14px;font-weight:600;opacity:.9}
+.ringbtn.on{background:var(--green);color:#06281b;box-shadow:0 14px 36px rgba(62,207,142,.35)}
+.ring2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:420px;margin-top:20px}
+.ring2 button{height:48px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--text);font-weight:700;font-size:15px;cursor:pointer}
+.ring2 button.on.maybe{border-color:var(--yellow);background:rgba(245,211,58,.12)}.ring2 button.on.out{border-color:var(--red);background:rgba(255,107,122,.12)}
+/* lineup on the field */
+.fpills{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:2px 0 10px}.fgrp{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:600px){.fpills{display:grid;gap:8px}.fgrp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.fpill{min-width:0}}
+.fpill{height:34px;min-width:64px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer}
+.fpill.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.fsep{width:1px;height:22px;background:var(--line);margin:0 4px}.fname{font-weight:700;color:var(--muted)}
+.fhint{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.field{position:relative;height:250px;border:2px solid var(--fline);border-radius:10px;overflow:hidden;background:var(--grass);touch-action:none}
+.field.rink{background:var(--ice);border-radius:60px}.field.court{background:var(--wood)}
+.field svg{position:absolute;inset:0;width:100%;height:100%}.field .fv{display:none}
+.fchip{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);height:30px;padding:0 10px 0 4px;border-radius:15px;display:flex;align-items:center;gap:6px;white-space:nowrap;font:700 12px/1 Inter,system-ui,sans-serif;color:var(--text);background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.22);}
+button.fchip{cursor:pointer}.fchip[data-drag]{cursor:grab}
+.fchip .fb{min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;border-radius:11px;display:grid;place-items:center;font-size:10px;font-weight:800}
+.fchip.in .fb{background:rgba(62,207,142,.18);color:var(--green)}.fchip.maybe .fb{background:rgba(245,211,58,.18);color:var(--yellow)}
+.fchip.open{background:rgba(255,107,122,.12);border:1px dashed var(--red);color:var(--red)}.fchip.open .fb{background:rgba(255,107,122,.2);color:var(--red)}
+[data-theme=light] .fchip.in .fb{color:#0d7a52}[data-theme=light] .fchip.maybe .fb{color:#8a6100}[data-theme=light] .fchip.open,[data-theme=light] .fchip.open .fb{color:#a3192c}
+.fbench{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.fbp{height:28px;padding:0 10px;border-radius:14px;display:inline-flex;align-items:center;font-size:12px;font-weight:600;background:rgba(62,207,142,.12)}.fbp.maybe{background:rgba(245,211,58,.14)}
+.spotlist{display:grid;gap:6px;max-height:50vh;overflow:auto;padding-right:6px;scrollbar-gutter:stable}
+.spotopt{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);text-align:left;cursor:pointer}
+.spotopt.on{border-color:var(--violet);background:rgba(155,107,255,.14)}
+@media (max-width:600px){
+  .field:not(.fixed){height:440px}.field.rink:not(.fixed){border-radius:44px}
+  .field:not(.fixed) .fh{display:none}.field:not(.fixed) .fv{display:block}
+  .field:not(.fixed) .fchip{left:var(--y);top:calc(100% - var(--x))}
+  .field.fixed{height:360px}
+}
+@media (max-width:560px){.botnav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* tabs inside a tab */
+.subseg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:320px;margin:0 0 14px;padding:4px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
+.subseg button{height:38px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}
+.subseg button.on{background:var(--violet);color:#fff}
+.phoneonly{display:none}
+@media (max-width:560px){.phoneonly{display:block}}
+/* wide game view */
+.g3s{display:none}
+@media (min-width:1100px){
+  .wrap.wide{max-width:1320px}
+  .g3{display:grid;grid-template-columns:270px minmax(0,1fr) 290px;gap:20px;align-items:start}
+  .g3s{display:block;position:sticky;top:16px}
+}
+.sidecard{padding:16px}
+.slist{display:grid;gap:2px}
+.srow{display:flex;flex-direction:column;justify-content:center;gap:3px;height:52px;padding:0 10px;border-radius:10px;border:0;background:transparent;color:var(--text);text-align:left;cursor:pointer;font-size:14px}
+.srow:hover{background:var(--surface2)}.srow.on{background:rgba(155,107,255,.16)}
+.srow .sd{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.srow .so{font-weight:600;white-space:nowrap}.srow .sres{font-weight:700;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.srow .sres.W{color:var(--green)}.srow .sres.L{color:var(--red)}.srow.on .sres{color:var(--gold,#f5b400)}
+.stab{display:grid;grid-template-columns:20px minmax(0,1fr) auto 34px;column-gap:10px;row-gap:8px;font-size:13px;align-items:center}
+.stab .sp,.stab .swl{color:var(--muted);font-variant-numeric:tabular-nums}.stab .stm{white-space:nowrap}.stab .stm.me{font-weight:800;color:var(--violet-2)}.stab .sv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:8px;font-size:13px}.lead .ln{font-weight:600}.lead .lv{font-weight:800;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -921,14 +986,14 @@ function render(){
     <button class="teampick" data-act="menu" aria-haspopup="true" aria-expanded="${UI.menu}">
       <span class="em">${sp.emoji}</span><span style="min-width:0"><b>${esc(t.name)}</b><span class="lg">${esc(t.league)} · ${fmt(t).l}</span></span><span class="chev">▾</span>
     </button>
-    ${isCap()?`<button class="iconbtn" data-act="settings" title="Team settings" aria-label="Team settings">⚙︎</button>`:''}
+    ${themeBtn()}${isCap()?`<button class="iconbtn" data-act="settings" title="Team settings" aria-label="Team settings">⚙︎</button>`:''}
     ${UI.menu?`<div class="menu">
       ${S.order.map(id=>{const x=S.teams[id];return `<button data-act="team" data-v="${id}" class="${id===S.current?'on':''}"><span style="font-size:20px">${SPORTS[x.sport].emoji}</span><span><b>${esc(x.name)}</b><small>${x.cloud?'<span class="livetag">Live</span>':'<span class="demotag">Demo</span>'}${esc(x.league)}</small></span></button>`}).join('')}
       <hr>${themeMenu()}${cloudMenu()}<button data-act="newteam"><span style="font-size:20px">＋</span><span><b>New team</b><small>Pick a sport, name it, invite your players</small></span></button>
     </div>`:''}
   </div>
   <nav class="tabs">
-    ${[['next','Next game'],['schedule','Schedule'],['standings','Standings'],['stats','Stats'],['roster','Roster'],['league','League']].map(([k,l])=>`<button data-act="tab" data-v="${k}" class="${S.tab===k?'on':''}">${l}</button>`).join('')}
+    ${[['next','Game'],['schedule','Schedule'],['stats','Stats'],['roster','Team'],['league','League']].map(([k,l])=>`<button data-act="tab" data-v="${k}" class="${S.tab===k||(k==='schedule'&&S.tab==='standings')?'on':''}">${l}</button>`).join('')}
   </nav>
   <main>${({next:viewNext,schedule:viewSchedule,standings:viewStandings,stats:viewStats,roster:viewRoster,league:viewLeague})[S.tab](t)}</main>${bottomNav()}
   <footer>Prototype with demo data. Changes stay in this browser only. <button class="link" data-act="reset">Reset demo</button></footer>`);
@@ -997,11 +1062,12 @@ function viewNext(t){
     return `${banner}<div class="card">${gameHeader(t,g)}
       ${suspendedIds(t,g).has(me.id)?'<p class="note remind">⛔ You’re suspended for this game, so you’re not in the headcount.</p>':''}
       <div class="hey">${avatar(t,me,40)}<div><p style="margin:0;font-weight:600">Hey ${esc(me.first)}, you in?</p><button class="link" data-act="photo" data-v="${me.id}">${photoUrl(t,me)?'Change my photo':'📸 Add a photo'}</button></div></div>
-      <div class="big3">${['in','maybe','out'].map(v=>`<button data-act="set" data-p="${me.id}" data-v="${v}" class="${v} ${s===v?'on':''}"><span>${ico[v]}</span>${stLabel[v]}</button>`).join('')}</div>
+      ${ringReply(t,g,me,s,h)}
       <button class="link" data-act="me" data-v="">Not ${esc(me.first)}?</button>
       ${awayNote(t,me)}
       ${statusBlock(h)}
       ${t.lineups[g.id]?`<div class="actions"><button class="btn" data-act="lineup">🧩 See the lineup</button><button class="btn" data-act="calendar">📅 Calendar</button></div>`:`<div class="actions"><button class="btn" data-act="calendar">📅 Add games to calendar</button></div>`}</div>
+      ${fieldCard(t,g)}
       ${mvpCard(t,me)}
       <div class="minirow">${beerCard(t,g,me)}${ridesCard(t,g,me)}${rotationCard(t,g)}</div>
       ${suspCard(t,g)}
@@ -1023,6 +1089,7 @@ function viewNext(t){
       <button class="btn" data-act="guest">＋ Guest player</button>
       <button class="btn" data-act="invite">🔗 Invite players</button>
     </div>${reminderNote(t,g)}</div>
+  ${fieldCard(t,g)}
   <div class="minirow">${beerCard(t,g,null)}${ridesCard(t,g,null)}${rotationCard(t,g)}</div>
   ${suspCard(t,g)}
   <div class="card">${cardHd('Availability · tap to set for anyone')}${tally(t,g)}${playerTable(t,g,true)}</div>
@@ -1588,7 +1655,7 @@ function autoLineup(t,g){
 function openLineup(t,g){ LU={gid:g.id, ...(JSON.parse(JSON.stringify(t.lineups[g.id]||autoLineup(t,g))))}; renderLineup(); }
 function readLineup(){ document.querySelectorAll('select[data-slot]').forEach(s=>LU.slots[+s.dataset.slot]=s.value||null); }
 function renderLineup(){
-  const t=team(), g=t.games.find(x=>x.id===LU.gid), a=availFor(t,g), slots=slotsFor(t), cap=isCap();
+  const t=team(), g=t.games.find(x=>x.id===LU.gid), a=availFor(t,g), slots=luSlots(t,LU), cap=isCap();
   const sus=suspendedIds(t,g), opts=sortPlayers(t,t.players.filter(p=>(a[p.id]==='in'||a[p.id]==='maybe')&&!sus.has(p.id)));
   const dup={}; LU.slots.forEach(id=>{ if(id) dup[id]=(dup[id]||0)+1; });
   const benched=t.players.filter(p=>a[p.id]==='in'&&!LU.slots.includes(p.id));
@@ -1688,7 +1755,7 @@ function extraAct(act,v,el,t,e){
     case 'recap': openRecap(t); return false;
     case 'badgemore': (UI.badgeOpen ||= {})[v]=!UI.badgeOpen[v]; render(); return false;
     case 'lineup': openLineup(t,g); return false;
-    case 'luauto': LU={gid:LU.gid,...autoLineup(t,t.games.find(x=>x.id===LU.gid))}; renderLineup(); return false;
+    case 'luauto': { const gg=t.games.find(x=>x.id===LU.gid); LU.slots=luDefs(t,LU)?autoFor(t,gg,LU):autoLineup(t,gg).slots; renderLineup(); return false; }
     case 'luclear': LU.slots=LU.slots.map(()=>null); renderLineup(); return false;
     case 'batup': case 'batdown': { readLineup(); const i=+v, j=act==='batup'?i-1:i+1; [LU.order[i],LU.order[j]]=[LU.order[j],LU.order[i]]; renderLineup(); return false; }
     case 'lusave': { readLineup(); const {gid,...rest}=LU; t.lineups[gid]=rest; closeModal(); toast('Lineup saved. Players can see it now'); return true; }
@@ -2978,6 +3045,230 @@ extraAct2=function(act,v,el,t,e){
   return _extraAct2e(act,v,el,t,e);
 };
 applyTheme();
+
+/* ================= round 12: redesign — one big button, wide game view, lineups on the field ================= */
+
+/* ---------- playing surfaces (drawn in a 560×220 box, attacking right) ---------- */
+const FL='stroke="var(--fline2)" stroke-width="2" fill="none"';
+const SURF={
+  rink:'<line x1="30" y1="0" x2="30" y2="220" stroke="#e0525e" stroke-width="2" opacity=".7"/><line x1="530" y1="0" x2="530" y2="220" stroke="#e0525e" stroke-width="2" opacity=".7"/><line x1="185" y1="0" x2="185" y2="220" stroke="#4d7cff" stroke-width="5" opacity=".7"/><line x1="375" y1="0" x2="375" y2="220" stroke="#4d7cff" stroke-width="5" opacity=".7"/><line x1="280" y1="0" x2="280" y2="220" stroke="#e0525e" stroke-width="5" opacity=".7"/><circle cx="280" cy="110" r="30" stroke="#4d7cff" stroke-width="2" fill="none" opacity=".7"/><path d="M30 92a18 18 0 0 1 0 36" fill="#4d7cff" opacity=".25"/>',
+  pitch:`<line x1="280" y1="0" x2="280" y2="220" ${FL}/><line x1="168" y1="0" x2="168" y2="220" ${FL} stroke-dasharray="6 6"/><line x1="392" y1="0" x2="392" y2="220" ${FL} stroke-dasharray="6 6"/><line x1="40" y1="0" x2="40" y2="220" ${FL}/><line x1="520" y1="0" x2="520" y2="220" ${FL}/>`,
+  soccer:`<line x1="280" y1="0" x2="280" y2="220" ${FL}/><circle cx="280" cy="110" r="32" ${FL}/><rect x="0" y="50" width="70" height="120" ${FL}/><rect x="490" y="50" width="70" height="120" ${FL}/>`,
+  court:`<rect x="420" y="60" width="140" height="100" ${FL}/><circle cx="420" cy="110" r="40" ${FL}/><path d="M560 15A190 190 0 0 0 560 205" ${FL}/><circle cx="535" cy="110" r="8" stroke="#f5b400" stroke-width="2" fill="none"/>`,
+  field:`<line x1="250" y1="0" x2="250" y2="220" stroke="#f5b400" stroke-width="2" opacity=".8"/><line x1="140" y1="0" x2="140" y2="220" ${FL}/><line x1="360" y1="0" x2="360" y2="220" ${FL}/><line x1="470" y1="0" x2="470" y2="220" ${FL}/><line x1="30" y1="0" x2="30" y2="220" ${FL}/>`,
+  diamond:`<path d="M280 200L380 120L280 40L180 120Z" ${FL}/><path d="M280 200L60 0M280 200L500 0" ${FL}/><path d="M60 0Q280-60 500 0" ${FL}/><circle cx="280" cy="127" r="10" ${FL}/>`
+};
+const SHAPE={hockey:'rink',rugby:'pitch',soccer:'soccer',basketball:'court',football:'field',baseball:'diamond'};
+
+/* ---------- formations: [x%, y%, short label, full label, positions that fit] ----------
+   The first formation of each format matches the original lineup slots, so saved lineups keep working. */
+const F_=(x,y,s,l,p)=>[x,y,s,l,p];
+const FORMS={
+  rugby:{
+    '15s':{'15s':[F_(9,22,'1','1 · Loosehead prop',['PR']),F_(9,50,'2','2 · Hooker',['HK']),F_(9,78,'3','3 · Tighthead prop',['PR']),F_(21,36,'4','4 · Lock',['LK']),F_(21,64,'5','5 · Lock',['LK']),F_(33,18,'6','6 · Blindside flanker',['FL']),F_(33,82,'7','7 · Openside flanker',['FL']),F_(33,50,'8','8 · Number 8',['N8','FL']),
+      F_(46,50,'9','9 · Scrum-half',['SH']),F_(57,50,'10','10 · Fly-half',['FH']),F_(84,14,'11','11 · Left wing',['WG']),F_(68,32,'12','12 · Inside centre',['CE']),F_(68,68,'13','13 · Outside centre',['CE']),F_(84,86,'14','14 · Right wing',['WG']),F_(84,50,'15','15 · Fullback',['FB','WG'])]},
+    '10s':{'10s':[F_(12,25,'1','1 · Prop',['PR']),F_(12,50,'2','2 · Hooker',['HK']),F_(12,75,'3','3 · Prop',['PR']),F_(28,35,'4','4 · Lock',['LK']),F_(28,65,'5','5 · Lock',['LK']),F_(44,50,'9','9 · Scrum-half',['SH']),F_(58,50,'10','10 · Fly-half',['FH']),F_(72,36,'12','12 · Centre',['CE']),F_(86,18,'11','11 · Wing',['WG']),F_(86,62,'15','15 · Fullback',['FB','WG'])]},
+    '7s':{'7s':[F_(14,25,'1','1 · Prop',['PR']),F_(14,50,'2','2 · Hooker',['HK']),F_(14,75,'3','3 · Prop',['PR']),F_(38,50,'9','9 · Scrum-half',['SH']),F_(56,50,'10','10 · Fly-half',['FH']),F_(72,32,'12','12 · Centre',['CE']),F_(86,64,'11','11 · Wing',['WG','FB'])]}},
+  soccer:{
+    '11v11':{
+      '4-4-2':[F_(7,50,'GK','Goalkeeper',['GK']),F_(26,14,'LB','Left back',['DF']),F_(24,38,'CB','Centre back',['DF']),F_(24,62,'CB','Centre back',['DF']),F_(26,86,'RB','Right back',['DF']),F_(52,14,'LM','Left mid',['MF']),F_(50,38,'CM','Centre mid',['MF']),F_(50,62,'CM','Centre mid',['MF']),F_(52,86,'RM','Right mid',['MF']),F_(77,36,'ST','Striker',['FW']),F_(77,64,'ST','Striker',['FW'])],
+      '4-3-3':[F_(7,50,'GK','Goalkeeper',['GK']),F_(26,14,'LB','Left back',['DF']),F_(24,38,'CB','Centre back',['DF']),F_(24,62,'CB','Centre back',['DF']),F_(26,86,'RB','Right back',['DF']),F_(48,24,'CM','Centre mid',['MF']),F_(44,50,'DM','Holding mid',['MF']),F_(48,76,'CM','Centre mid',['MF']),F_(76,16,'LW','Left wing',['FW','MF']),F_(80,50,'ST','Striker',['FW']),F_(76,84,'RW','Right wing',['FW','MF'])],
+      '3-5-2':[F_(7,50,'GK','Goalkeeper',['GK']),F_(24,24,'CB','Centre back',['DF']),F_(22,50,'CB','Centre back',['DF']),F_(24,76,'CB','Centre back',['DF']),F_(50,10,'LWB','Left wing-back',['DF','MF']),F_(46,32,'CM','Centre mid',['MF']),F_(42,50,'DM','Holding mid',['MF']),F_(46,68,'CM','Centre mid',['MF']),F_(50,90,'RWB','Right wing-back',['DF','MF']),F_(78,36,'ST','Striker',['FW']),F_(78,64,'ST','Striker',['FW'])],
+      '4-2-3-1':[F_(7,50,'GK','Goalkeeper',['GK']),F_(24,14,'LB','Left back',['DF']),F_(22,38,'CB','Centre back',['DF']),F_(22,62,'CB','Centre back',['DF']),F_(24,86,'RB','Right back',['DF']),F_(42,36,'DM','Holding mid',['MF']),F_(42,64,'DM','Holding mid',['MF']),F_(62,16,'LW','Left wing',['MF','FW']),F_(60,50,'AM','Attacking mid',['MF']),F_(62,84,'RW','Right wing',['MF','FW']),F_(82,50,'ST','Striker',['FW'])],
+      '5-3-2':[F_(7,50,'GK','Goalkeeper',['GK']),F_(28,8,'LWB','Left wing-back',['DF','MF']),F_(22,30,'CB','Centre back',['DF']),F_(20,50,'CB','Centre back',['DF']),F_(22,70,'CB','Centre back',['DF']),F_(28,92,'RWB','Right wing-back',['DF','MF']),F_(50,26,'CM','Centre mid',['MF']),F_(48,50,'CM','Centre mid',['MF']),F_(50,74,'CM','Centre mid',['MF']),F_(78,36,'ST','Striker',['FW']),F_(78,64,'ST','Striker',['FW'])]},
+    '7v7':{
+      '2-3-1':[F_(8,50,'GK','Goalkeeper',['GK']),F_(28,30,'D','Defender',['DF']),F_(28,70,'D','Defender',['DF']),F_(52,18,'M','Midfielder',['MF']),F_(50,50,'M','Midfielder',['MF']),F_(52,82,'M','Midfielder',['MF']),F_(78,50,'ST','Striker',['FW'])],
+      '3-2-1':[F_(8,50,'GK','Goalkeeper',['GK']),F_(28,20,'D','Defender',['DF']),F_(26,50,'D','Defender',['DF']),F_(28,80,'D','Defender',['DF']),F_(52,34,'M','Midfielder',['MF']),F_(52,66,'M','Midfielder',['MF']),F_(78,50,'ST','Striker',['FW'])],
+      '2-2-2':[F_(8,50,'GK','Goalkeeper',['GK']),F_(28,30,'D','Defender',['DF']),F_(28,70,'D','Defender',['DF']),F_(50,30,'M','Midfielder',['MF']),F_(50,70,'M','Midfielder',['MF']),F_(76,32,'ST','Striker',['FW']),F_(76,68,'ST','Striker',['FW'])]},
+    '5v5':{
+      '1-2-1':[F_(8,50,'GK','Goalkeeper',['GK']),F_(30,50,'D','Defender',['DF']),F_(52,24,'M','Midfielder',['MF']),F_(52,76,'M','Midfielder',['MF']),F_(78,50,'ST','Striker',['FW'])],
+      '2-1-1':[F_(8,50,'GK','Goalkeeper',['GK']),F_(30,30,'D','Defender',['DF']),F_(30,70,'D','Defender',['DF']),F_(54,50,'M','Midfielder',['MF']),F_(78,50,'ST','Striker',['FW'])]}},
+  basketball:{
+    '5v5':{'5-on-5':[F_(30,50,'PG','Point guard',['G']),F_(46,18,'SG','Shooting guard',['G']),F_(46,82,'SF','Small forward',['F']),F_(70,30,'PF','Power forward',['F']),F_(78,66,'C','Center',['C'])]},
+    '3v3':{'3-on-3':[F_(34,50,'G','Guard',['G']),F_(58,22,'F','Forward',['F']),F_(72,64,'C','Center',['C','F'])]}},
+  football:{
+    '7v7':{'7-on-7':[F_(30,50,'QB','Quarterback',['QB']),F_(42,50,'C','Center',['C']),F_(46,8,'WR','Receiver',['WR']),F_(44,30,'WR','Receiver',['WR']),F_(46,92,'WR','Receiver',['WR']),F_(60,42,'RU','Rusher',['RU']),F_(82,50,'DB','Safety',['DB'])]},
+    '5v5':{'5-on-5':[F_(30,50,'QB','Quarterback',['QB']),F_(42,50,'C','Center',['C']),F_(46,14,'WR','Receiver',['WR']),F_(46,86,'WR','Receiver',['WR']),F_(62,50,'RU','Rusher',['RU','DB'])]}},
+  baseball:{
+    '9':{'Standard':[F_(50,58,'P','Pitcher',['P']),F_(50,88,'C','Catcher',['CA']),F_(71,58,'1B','First base',['IF']),F_(62,38,'2B','Second base',['IF']),F_(29,58,'3B','Third base',['IF']),F_(38,38,'SS','Shortstop',['IF']),F_(20,18,'LF','Left field',['OF']),F_(50,10,'CF','Centre field',['OF']),F_(80,18,'RF','Right field',['OF'])],
+      'Shift':[F_(50,58,'P','Pitcher',['P']),F_(50,88,'C','Catcher',['CA']),F_(71,58,'1B','First base',['IF']),F_(70,40,'2B','Second base',['IF']),F_(38,52,'3B','Third base',['IF']),F_(56,36,'SS','Shortstop',['IF']),F_(26,20,'LF','Left field',['OF']),F_(58,10,'CF','Centre field',['OF']),F_(84,22,'RF','Right field',['OF'])]},
+    '10':{'Standard':[F_(50,58,'P','Pitcher',['P']),F_(50,88,'C','Catcher',['CA']),F_(71,58,'1B','First base',['IF']),F_(62,38,'2B','Second base',['IF']),F_(29,58,'3B','Third base',['IF']),F_(38,38,'SS','Shortstop',['IF']),F_(16,24,'LF','Left field',['OF']),F_(38,10,'LC','Left-centre',['OF']),F_(62,10,'RC','Right-centre',['OF']),F_(84,24,'RF','Right field',['OF'])]}}
+};
+/* hockey keeps its 3 lines + 3 D pairs; the rink shows one unit at a time */
+const HOCKEY_SPOTS=[F_(60,20,'LW'),F_(55,50,'C'),F_(60,80,'RW')], HOCKEY_D=[F_(28,28,'LD'),F_(28,72,'RD')], HOCKEY_G=F_(8,50,'G');
+
+const formsFor=t=>(FORMS[t.sport]||{})[fmt(t).v]||null;
+function luForm(t,lu){ const f=formsFor(t); if(!f) return null; return lu&&lu.form&&(lu.form==='Custom'||f[lu.form])?lu.form:Object.keys(f)[0]; }
+function luDefs(t,lu){
+  const f=formsFor(t); if(!f) return null;
+  const form=luForm(t,lu); return form==='Custom'?(lu.custom||f[Object.keys(f)[0]]):f[form];
+}
+/* slots for the list editor: [label, positions] */
+function luSlots(t,lu){ const d=luDefs(t,lu); return d?d.map(x=>[x[3],x[4]]):slotsFor(t); }
+/* move already-picked players into a new set of spots, best position match first */
+function remapSlots(t,g,oldSlots,defs){
+  const picked=(oldSlots||[]).filter(Boolean), slots=defs.map(()=>null), left=[...picked];
+  defs.forEach((d,i)=>{ const k=left.findIndex(id=>{ const p=pById(t,id); return p&&d[4].includes(p.pos); }); if(k>=0){ slots[i]=left[k]; left.splice(k,1); } });
+  defs.forEach((d,i)=>{ if(slots[i]||d[4].some(x=>['G','GK','P','CA'].includes(x))) return; const k=left.findIndex(id=>{ const p=pById(t,id); return p&&!['G','GK'].includes(p.pos); }); if(k>=0){ slots[i]=left[k]; left.splice(k,1); } });
+  return slots;
+}
+function autoFor(t,g,lu){
+  const defs=luDefs(t,lu); if(!defs) return autoLineup(t,g).slots;
+  const a=availFor(t,g), sus=suspendedIds(t,g), pool=sortPlayers(t,t.players.filter(p=>a[p.id]==='in'&&!sus.has(p.id))).map(p=>p.id);
+  return remapSlots(t,g,pool,defs);
+}
+function luOf(t,g){ return t.lineups[g.id]||null; }
+function luEnsure(t,g){ if(!t.lineups[g.id]) t.lineups[g.id]=JSON.parse(JSON.stringify(autoLineup(t,g))); return t.lineups[g.id]; }
+
+/* ---------- the field card ---------- */
+UI.unit ||= 0; UI.pair ||= 0;
+function fieldSpots(t,lu){
+  if(t.sport==='hockey'){ const u=UI.unit%3, p=UI.pair%3;
+    return [...HOCKEY_SPOTS.map((d,i)=>({d, i:u*3+i})), ...HOCKEY_D.map((d,i)=>({d, i:9+p*2+i})), {d:HOCKEY_G, i:15}]; }
+  return (luDefs(t,lu)||[]).map((d,i)=>({d,i}));
+}
+function fieldCard(t,g){
+  const cap=isCap(), saved=luOf(t,g);
+  if(!saved&&!cap) return '';
+  const lu=saved||{...autoLineup(t,g)}, a=availFor(t,g), form=luForm(t,lu), f=formsFor(t), custom=form==='Custom';
+  const shape=SHAPE[t.sport], fixed=shape==='diamond';
+  const spots=fieldSpots(t,lu).map(({d,i})=>{ const id=lu.slots[i], p=id&&pById(t,id), st=!p?'open':a[p.id]==='maybe'?'maybe':'in';
+    const tag=cap?'button':'span', drag=cap&&custom?' data-drag="'+i+'"':'';
+    return `<${tag} class="fchip ${st}" style="--x:${d[0]}%;--y:${d[1]}%"${cap?` data-act="fspot" data-v="${i}" aria-label="${esc((d[3]||d[2])+': '+(p?fullName(p):'empty'))}"`:''}${drag} title="${esc(p?fullName(p):d[3]||d[2])}"><span class="fb">${esc(d[2])}</span>${p?esc(p.first):'Open'}</${tag}>`; }).join('');
+  const used=new Set(lu.slots.filter(Boolean)), bench=sortPlayers(t,t.players.filter(p=>a[p.id]==='in'&&!used.has(p.id)));
+  const pill=(act,v,l,on)=>`<button class="fpill ${on?'on':''}" data-act="${act}" data-v="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`;
+  let pills='';
+  if(t.sport==='hockey') pills=`<div class="fgrp">${[0,1,2].map(n=>pill('funit',n,'Line '+(n+1),UI.unit%3===n)).join('')}</div><div class="fgrp">${[0,1,2].map(n=>pill('fpair',n,'Pair '+(n+1),UI.pair%3===n)).join('')}</div>`;
+  else if(f&&cap) pills=`<div class="fgrp">${[...Object.keys(f),'Custom'].map(k=>pill('fform',k,k,form===k)).join('')}</div>`;
+  else if(f) pills=`<span class="fname">${esc(form)}</span>`;
+  return `<div class="card fieldcard">${cardHd(saved?'Lineup':'Lineup · suggested', cap?`<button class="btn small" data-act="fauto">Auto-fill</button><button class="btn small" data-act="lineup">List view</button>`:'')}
+    <div class="fpills">${pills}</div>
+    ${custom&&cap?`<p class="fhint">Custom: drag players anywhere on the ${shape==='rink'?'ice':shape==='court'?'court':'field'}, tap a spot to change who plays it. <button class="link" data-act="fadd">＋ Add a spot</button></p>`:''}
+    <div class="field ${shape}${fixed?' fixed':''}" data-gid="${g.id}">
+      <svg class="fh" viewBox="0 0 560 220" preserveAspectRatio="none" aria-hidden="true">${SURF[shape]}</svg>
+      <svg class="fv" viewBox="0 0 220 560" preserveAspectRatio="none" aria-hidden="true"><g transform="matrix(0 -1 1 0 0 560)">${SURF[shape]}</g></svg>
+      ${spots}
+    </div>
+    <div class="fbench"><span class="meta">Bench</span>${bench.length?bench.map(p=>`<span class="fbp ${a[p.id]==='maybe'?'maybe':'in'}">${esc(shortName(p))}</span>`).join(''):'<span class="meta">Nobody, everyone who’s in has a spot</span>'}</div>
+  </div>`;
+}
+function openSpot(t,g,i){
+  const lu=luOf(t,g)||{...autoLineup(t,g)}, a=availFor(t,g), sus=suspendedIds(t,g), defs=luDefs(t,lu), d=defs?defs[i]:luSlots(t,lu)[i], pref=defs?d[4]:d[1];
+  const opts=sortPlayers(t,t.players.filter(p=>(a[p.id]==='in'||a[p.id]==='maybe')&&!sus.has(p.id))).sort((x,y)=>(pref.includes(y.pos)-pref.includes(x.pos)));
+  const custom=luForm(t,lu)==='Custom';
+  modalRoot().innerHTML=`<div class="overlay" data-act="close"><div class="modal" role="dialog" aria-modal="true" style="max-width:420px">
+    <h2>${esc(defs?d[3]||d[2]:d[0])}</h2>
+    ${custom?`<label class="fld"><span>Spot name</span><input class="inp" id="spotName" maxlength="4" value="${esc(d[2])}"></label>`:''}
+    <div class="spotlist">${opts.map(p=>`<button class="spotopt ${lu.slots[i]===p.id?'on':''}" data-act="fpick" data-v="${i}" data-p="${p.id}"><span class="fn">${esc(fullName(p))}</span><span class="meta">${esc(posName(t,p.pos))}${a[p.id]==='maybe'?' · maybe':''}${pref.includes(p.pos)?'':' · out of position'}</span></button>`).join('')||'<p class="meta">Nobody is in or maybe yet.</p>'}</div>
+    <div class="actions" style="justify-content:space-between"><span class="cardact"><button class="btn" data-act="fpick" data-v="${i}" data-p="">Leave empty</button>${custom?`<button class="btn" data-act="fremove" data-v="${i}">Remove spot</button>`:''}</span><button class="btn" data-act="close">Close</button></div></div></div>`;
+}
+
+/* dragging spots in Custom mode */
+let FDRAG=null;
+document.addEventListener('pointerdown',e=>{ const c=e.target.closest('.fchip[data-drag]'); if(!c) return;
+  const field=c.closest('.field'); c.style.left=''; c.style.top=''; FDRAG={c, field, i:+c.dataset.drag, x0:e.clientX, y0:e.clientY, moved:false}; c.setPointerCapture&&c.setPointerCapture(e.pointerId); });
+document.addEventListener('pointermove',e=>{ if(!FDRAG) return; if(Math.abs(e.clientX-FDRAG.x0)+Math.abs(e.clientY-FDRAG.y0)>4) FDRAG.moved=true; if(!FDRAG.moved) return;
+  const r=FDRAG.field.getBoundingClientRect(), px=Math.min(96,Math.max(4,(e.clientX-r.left)/r.width*100)), py=Math.min(96,Math.max(4,(e.clientY-r.top)/r.height*100));
+  const vert=getComputedStyle(FDRAG.field.querySelector('.fv')).display!=='none';
+  const x=vert?100-py:px, y=vert?px:py; FDRAG.pos=[Math.round(x),Math.round(y)]; FDRAG.c.style.setProperty('--x',x+'%'); FDRAG.c.style.setProperty('--y',y+'%'); e.preventDefault(); });
+document.addEventListener('pointerup',()=>{ if(!FDRAG) return; const d=FDRAG; FDRAG=null; if(!d.moved||!d.pos) return;
+  window.__fdragMoved=Date.now(); const t=team(), g=nextGame(t), lu=luEnsure(t,g); if(!lu.custom) return; lu.custom[d.i]=[d.pos[0],d.pos[1],...lu.custom[d.i].slice(2)]; save(); render(); });
+
+/* ---------- the one big button ---------- */
+function ringReply(t,g,me,s,h){
+  const f=fmt(t), need=f.target||f.field, av=availFor(t,g), sus=suspendedIds(t,g), n=forGame(t,g).filter(p=>av[p.id]==='in'&&!sus.has(p.id)).length, pctv=Math.min(1,n/need), C=2*Math.PI*104;
+  return `<div class="ringzone"><div class="ringwrap">
+      <svg viewBox="0 0 236 236" aria-hidden="true"><circle cx="118" cy="118" r="104" class="rbg"/><circle cx="118" cy="118" r="104" class="rfg" stroke-dasharray="${(pctv*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 118 118)"/></svg>
+      <button class="ringbtn ${s==='in'?'on':''}" data-act="set" data-p="${me.id}" data-v="in" aria-pressed="${s==='in'}"><b>${s==='in'?'You’re in':'I’m in'}</b><small>${n} of ${need} so far</small></button>
+    </div>
+    <div class="ring2"><button class="${s==='maybe'?'on maybe':''}" data-act="set" data-p="${me.id}" data-v="maybe" aria-pressed="${s==='maybe'}">Maybe</button><button class="${s==='out'?'on out':''}" data-act="set" data-p="${me.id}" data-v="out" aria-pressed="${s==='out'}">Can’t make it</button></div></div>`;
+}
+
+/* ---------- wide screens: season on the left, table and leaders on the right ---------- */
+function seasonList(t){
+  const g0=nextGame(t), list=t.games.filter(g=>ours(t,g)).sort((a,b)=>a.date.localeCompare(b.date));
+  return `<div class="card sidecard">${cardHd(esc(t.season||'Season'))}<div class="slist">${list.map(g=>{ const r=g.final?resultOf(t,g):null;
+    return `<button class="srow ${g0&&g.id===g0.id?'on':''}" data-act="tab" data-v="schedule"><span class="sd"><span>${esc(fmtDate(g.date))}</span><span class="sres ${r?r.l:''}">${g.cancelled?'Off':r?`${r.l} ${r.us}–${r.them}`:g0&&g.id===g0.id?'Next':esc(g.time||'')}</span></span><span class="so">${g.home===t.name?'vs':'@'} ${esc(oppOf(t,g))}</span></button>`; }).join('')}</div></div>`;
+}
+function sideTable(t){
+  const d=allDivs(t).find(x=>x.mine), rows=standings(t,d), byPts=['hockey','rugby','soccer'].includes(t.sport);
+  return `<div class="card sidecard">${cardHd(esc(d.name), '<button class="link" data-act="tab" data-v="standings">Full table</button>')}<div class="stab">${rows.map((r,i)=>`<span class="sp">${i+1}</span><span class="stm ${r.team===t.name?'me':''}">${esc(r.team)}</span><span class="swl">${r.w}–${r.l}${r.d||SPORTS[t.sport].ties?'–'+r.d:''}</span><span class="sv">${byPts?r.pts:pct(r.pct)}</span>`).join('')}</div></div>`;
+}
+function sideLeaders(t){
+  const sp=SPORTS[t.sport].stats, calc=sp.calc&&sp.calc[0], key=calc?calc[0]:sp.fields[0][2];
+  const val=r=>calc?calc[1](r):r[sp.fields[0][0]];
+  const top=seasonStats(t).sk.filter(r=>r.gp).sort((a,b)=>val(b)-val(a)).slice(0,5);
+  if(!top.length) return '';
+  return `<div class="card sidecard">${cardHd('Leaders · '+esc(key), '<button class="link" data-act="tab" data-v="stats">All stats</button>')}<div class="lead">${top.map(r=>`<span class="ln">${esc(fullName(r.p))}</span><span class="lv">${val(r)}</span>`).join('')}</div></div>`;
+}
+const _viewNextW=viewNext;
+viewNext=function(t){
+  const inner=_viewNextW.apply(this,arguments);
+  if(!nextGame(t)) return inner;
+  return `<div class="g3"><aside class="g3s">${seasonList(t)}</aside><div class="g3m">${inner}</div><aside class="g3s">${sideTable(t)}${sideLeaders(t)}</aside></div>`;
+};
+
+/* ---------- fewer tabs: Table lives in Schedule, League in Team (phones) ---------- */
+const subSeg=(items)=>`<div class="subseg" role="tablist">${items.map(([k,l])=>`<button role="tab" data-act="tab" data-v="${k}" class="${S.tab===k?'on':''}" aria-selected="${S.tab===k}">${l}</button>`).join('')}</div>`;
+const _vSched=viewSchedule, _vTable=viewStandings, _vRoster=viewRoster, _vLeague=viewLeague;
+viewSchedule=function(t){ return subSeg([['schedule','Games'],['standings','Table']])+_vSched.apply(this,arguments); };
+viewStandings=function(t){ return subSeg([['schedule','Games'],['standings','Table']])+_vTable.apply(this,arguments); };
+viewRoster=function(t){ return `<div class="phoneonly">${subSeg([['roster','Roster'],['league','League']])}</div>`+_vRoster.apply(this,arguments); };
+viewLeague=function(t){ return `<div class="phoneonly">${subSeg([['roster','Roster'],['league','League']])}</div>`+_vLeague.apply(this,arguments); };
+const NAV4=[['next','Game',['next']],['schedule','Schedule',['schedule','standings']],['stats','Stats',['stats']],['roster','Team',['roster','league']]];
+bottomNav=function(){
+  return `<nav class="botnav" aria-label="Sections">${NAV4.map(([k,l,on])=>{ const a=on.includes(S.tab); return `<button data-act="tab" data-v="${k}" class="${a?'on':''}" aria-current="${a?'page':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg><span>${l}</span></button>`; }).join('')}</nav>`;
+};
+const SUN_I='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
+function themeBtn(){ const light=document.documentElement.dataset.theme==='light';
+  return `<button class="iconbtn themebtn" data-act="theme" aria-label="Switch to ${light?'dark':'light'} mode" title="${light?'Dark':'Light'} mode">${light?MOON_I:SUN_I}</button>`; }
+
+/* the wide layout only on the Game tab */
+const _renderW=render;
+render=function(){ _renderW.apply(this,arguments); const app=document.getElementById('app'); if(app) app.classList.toggle('wide', S.tab==='next'); };
+
+/* ---------- actions ---------- */
+const _extraAct2f=extraAct2;
+extraAct2=function(act,v,el,t,e){
+  const g=()=>nextGame(t);
+  switch(act){
+    case 'funit': UI.unit=+v; render(); return false;
+    case 'fpair': UI.pair=+v; render(); return false;
+    case 'fform': { const gg=g(), lu=luEnsure(t,gg), old=lu.slots;
+      if(v==='Custom'){ lu.custom=JSON.parse(JSON.stringify(luDefs(t,lu))); lu.form='Custom'; }
+      else { lu.form=v; delete lu.custom; lu.slots=remapSlots(t,gg,old,luDefs(t,lu)); }
+      toast(v==='Custom'?'Custom: drag players anywhere':`Switched to ${v}`); return true; }
+    case 'fauto': { const gg=g(), lu=luEnsure(t,gg); lu.slots=autoFor(t,gg,lu); toast('Everyone who’s in has a spot'); return true; }
+    case 'fspot': if(window.__fdragMoved&&Date.now()-window.__fdragMoved<400) return false; openSpot(t,g(),+v); return false;
+    case 'fpick': { const gg=g(), lu=luEnsure(t,gg), i=+v, pid=el.dataset.p||null, nm=document.getElementById('spotName');
+      if(nm&&lu.custom&&lu.custom[i]) lu.custom[i][2]=nm.value.trim().slice(0,4)||lu.custom[i][2];
+      if(pid){ const j=lu.slots.indexOf(pid); if(j>=0&&j!==i) lu.slots[j]=lu.slots[i]||null; }
+      lu.slots[i]=pid; closeModal(); return true; }
+    case 'fadd': { const gg=g(), lu=luEnsure(t,gg); if(!lu.custom) return false; lu.custom.push([50,50,'X','Extra spot',[]]); lu.slots.push(null); toast('Spot added in the middle. Drag it where you want'); return true; }
+    case 'fremove': { const gg=g(), lu=luEnsure(t,gg), i=+v; if(!lu.custom) return false; lu.custom.splice(i,1); lu.slots.splice(i,1); closeModal(); return true; }
+  }
+  return _extraAct2f(act,v,el,t,e);
+};
+
+/* keep players on the field from sitting on top of each other at any screen size */
+function relaxField(field){
+  const chips=[...field.querySelectorAll('.fchip')]; if(!chips.length) return;
+  chips.forEach(c=>{ c.style.left=''; c.style.top=''; });
+  const W=field.clientWidth, H=field.clientHeight, pad=4, gap=4;
+  const box=chips.map(c=>{ const r=c.getBoundingClientRect(), f=field.getBoundingClientRect(); return {c, w:r.width, h:r.height, x:r.left-f.left-field.clientLeft+r.width/2, y:r.top-f.top-field.clientTop+r.height/2}; });
+  for(let it=0; it<60; it++){ let moved=false;
+    for(let i=0;i<box.length;i++) for(let j=i+1;j<box.length;j++){ const a=box[i], b=box[j];
+      const ox=(a.w+b.w)/2+gap-Math.abs(a.x-b.x), oy=(a.h+b.h)/2+gap-Math.abs(a.y-b.y);
+      if(ox>0&&oy>0){ moved=true; if(oy<=ox){ const d=oy/2*(a.y<=b.y?-1:1); a.y+=d; b.y-=d; } else { const d=ox/2*(a.x<=b.x?-1:1); a.x+=d; b.x-=d; } } }
+    box.forEach(b=>{ b.x=Math.min(W-pad-b.w/2, Math.max(pad+b.w/2, b.x)); b.y=Math.min(H-pad-b.h/2, Math.max(pad+b.h/2, b.y)); });
+    if(!moved) break; }
+  box.forEach(b=>{ b.c.style.left=b.x+'px'; b.c.style.top=b.y+'px'; });
+}
+function relaxAll(){ document.querySelectorAll('.field').forEach(relaxField); }
+const _renderF=render;
+render=function(){ _renderF.apply(this,arguments); relaxAll(); };
+let _rzT=null; addEventListener('resize',()=>{ clearTimeout(_rzT); _rzT=setTimeout(relaxAll,120); });
 
 /* ---------- load state (after every helper exists) ---------- */
 try{ S=JSON.parse(localStorage.getItem(KEY)); }catch(e){ S=null; }
