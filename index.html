@@ -619,7 +619,12 @@ button.fchip{cursor:pointer}.fchip[data-drag]{cursor:grab}
 .fbench{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
 .fbp{height:28px;padding:0 10px;border-radius:14px;display:inline-flex;align-items:center;font-size:12px;font-weight:600;background:rgba(62,207,142,.12)}.fbp.maybe{background:rgba(245,211,58,.14)}
 .spotlist{display:grid;gap:6px;max-height:50vh;overflow:auto;padding-right:6px;scrollbar-gutter:stable}
-.spotopt{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);text-align:left;cursor:pointer}
+.spotopt{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:20px 16px 22px;align-content:center;row-gap:3px;height:84px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);text-align:left;cursor:pointer}
+.spotopt .fn{grid-row:1;line-height:20px;font-weight:700;white-space:nowrap}
+.spotopt .meta{grid-row:2;line-height:16px;white-space:nowrap;font-size:12px}
+.spotopt .where{grid-row:3;justify-self:start;display:flex;align-items:center;justify-content:center;width:104px;height:22px;border-radius:11px;font-size:12px;font-weight:700;white-space:nowrap;background:rgba(245,180,0,.16);color:var(--gold,#f5b400)}
+.spotopt .where.bench{background:rgba(127,127,127,.14);color:var(--muted)}
+.spotopt .where.here{background:rgba(155,107,255,.18);color:var(--violet)}
 .spotopt.on{border-color:var(--violet);background:rgba(155,107,255,.14)}
 @media (max-width:600px){
   .field:not(.fixed){height:440px}.field.rink:not(.fixed){border-radius:44px}
@@ -650,6 +655,68 @@ button.fchip{cursor:pointer}.fchip[data-drag]{cursor:grab}
 .stab{display:grid;grid-template-columns:20px minmax(0,1fr) auto 34px;column-gap:10px;row-gap:8px;font-size:13px;align-items:center}
 .stab .sp,.stab .swl{color:var(--muted);font-variant-numeric:tabular-nums}.stab .stm{white-space:nowrap}.stab .stm.me{font-weight:800;color:var(--violet-2)}.stab .sv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .lead{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:8px;font-size:13px}.lead .ln{font-weight:600}.lead .lv{font-weight:800;font-variant-numeric:tabular-nums}
+
+/* ---- round 14: side-by-side schedule, game pages ---- */
+.xrow{display:grid;grid-template-columns:120px minmax(0,1fr) 150px;align-items:center;column-gap:16px;width:100%;height:calc(max(36px,var(--nmh,18px)) + 32px);padding:0 14px;margin:0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left;border-radius:0}
+button.xrow{cursor:pointer}
+button.xrow:hover{background:var(--surface2)}
+.xrow.ours{box-shadow:inset 3px 0 0 var(--violet)}
+.xwhen{display:flex;flex-direction:column;line-height:18px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.xwhen b{color:var(--text);font-size:13.5px}
+.xend{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.xend .gtag{margin:0}
+.gtag.nextt{background:rgba(155,107,255,.18);color:var(--violet)}
+.chev{width:18px;height:18px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xmu{display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);align-items:center;column-gap:14px}
+.xside{display:flex;align-items:center;gap:10px;min-width:0;height:max(36px,var(--nmh,18px))}
+.xside.r{justify-content:flex-end;text-align:right}
+.xnm{font-size:14px;line-height:18px;font-weight:600;min-width:0}
+.xside.w .xnm{font-weight:800}
+.xside.lo .xnm{color:var(--muted)}
+.xside.us .xnm{color:var(--violet)}
+.tbadge{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:var(--tc);color:var(--tt);font-size:12px;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.xmid{display:flex;flex-direction:column;align-items:center;justify-content:center;height:44px;border-radius:10px;background:var(--surface2)}
+.xmid b{font-size:18px;line-height:22px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.xmid b i{font-style:normal;color:var(--muted);font-weight:600;margin:0 6px}
+.xmid:not(.f) b{font-size:14px;color:var(--muted)}
+.xmid small{font-size:11px;line-height:14px;color:var(--muted);white-space:nowrap}
+.schedcard .note{min-height:18px}
+.xmu.big .xside{height:auto}
+.xmu.big{margin:6px 0 10px;column-gap:18px;grid-template-columns:minmax(0,1fr) 140px minmax(0,1fr)}
+.xmu.big .tbadge{width:48px;height:48px;border-radius:12px;font-size:16px}
+.xmu.big .xnm{font-size:20px;line-height:24px}
+.xmu.big .xmid{height:64px;border-radius:14px}
+.xmu.big .xmid b{font-size:28px;line-height:32px}
+.xmu.big .xmid:not(.f) b{font-size:18px}
+.gline{margin:4px 0;text-align:center}
+.gpage .actions{justify-content:center}
+.gstat{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--n),52px);align-items:center}
+.gstat>span{height:44px;display:flex;align-items:center;border-top:1px solid var(--line)}
+.gstat .h{height:30px;border-top:0;font-size:12px;color:var(--muted);font-weight:700}
+.gstat .n{justify-content:flex-end;font-variant-numeric:tabular-nums}
+.gstat .gp{flex-direction:column;align-items:flex-start;justify-content:center;line-height:17px;white-space:nowrap}
+.gstat .gp .fnm{font-size:12px;color:var(--muted)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-rows:1fr}
+.tptiles{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));grid-auto-rows:1fr}
+.tptile .ell{white-space:normal;overflow:visible;text-overflow:clip}
+@media (max-width:600px){
+  .xrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"when end" "mu mu";align-content:center;row-gap:8px;height:calc(var(--nmh,16px) + 82px);padding:0 12px}
+  .xwhen{grid-area:when;flex-direction:row;gap:6px;align-items:baseline}
+  .xwhen b::after{content:" ·";color:var(--muted);font-weight:400}
+  .xend{grid-area:end}
+  .xmu{grid-area:mu;grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr);column-gap:8px}
+  .xside,.xside.r{flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;gap:4px;height:calc(var(--nmh,16px) + 32px)}
+  .xside.r .tbadge{order:-1}
+  .xnm{font-size:13px;line-height:16px}
+  .tbadge{width:28px;height:28px;border-radius:8px;font-size:11px}
+  .xmid{height:42px}
+  .xmu.big{grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);column-gap:8px}
+  .xmu.big .xside{height:auto;align-self:start}
+  .xmu.big .tbadge{width:40px;height:40px}
+  .xmu.big .xnm{font-size:15px;line-height:19px}
+  .xmu.big .xmid{height:56px}
+  .xmu.big .xmid b{font-size:24px;line-height:28px}
+}
 </style>
 </head>
 <body>
@@ -1088,6 +1155,8 @@ function viewNext(t){
       <button class="btn" data-act="calendar">📅 Calendar</button>
       <button class="btn" data-act="guest">＋ Guest player</button>
       <button class="btn" data-act="invite">🔗 Invite players</button>
+      <button class="btn" data-act="score" data-v="${g.id}">📝 Enter score</button>
+      <button class="btn" data-act="gstatus" data-v="${g.id}">⛈ Cancel / move</button>
     </div>${reminderNote(t,g)}</div>
   ${fieldCard(t,g)}
   <div class="minirow">${beerCard(t,g,null)}${ridesCard(t,g,null)}${rotationCard(t,g)}</div>
@@ -3141,7 +3210,7 @@ function fieldCard(t,g){
   if(t.sport==='hockey') pills=`<div class="fgrp">${[0,1,2].map(n=>pill('funit',n,'Line '+(n+1),UI.unit%3===n)).join('')}</div><div class="fgrp">${[0,1,2].map(n=>pill('fpair',n,'Pair '+(n+1),UI.pair%3===n)).join('')}</div>`;
   else if(f&&cap) pills=`<div class="fgrp">${[...Object.keys(f),'Custom'].map(k=>pill('fform',k,k,form===k)).join('')}</div>`;
   else if(f) pills=`<span class="fname">${esc(form)}</span>`;
-  return `<div class="card fieldcard">${cardHd(saved?'Lineup':'Lineup · suggested', cap?`<button class="btn small" data-act="fauto">Auto-fill</button><button class="btn small" data-act="lineup">List view</button>`:'')}
+  return `<div class="card fieldcard">${cardHd(saved?'Lineup':'Lineup · suggested', cap?`<button class="btn small" data-act="fauto">Auto-fill</button>${UI.gsel?'':'<button class="btn small" data-act="lineup">List view</button>'}`:'')}
     <div class="fpills">${pills}</div>
     ${custom&&cap?`<p class="fhint">Custom: drag players anywhere on the ${shape==='rink'?'ice':shape==='court'?'court':'field'}, tap a spot to change who plays it. <button class="link" data-act="fadd">＋ Add a spot</button></p>`:''}
     <div class="field ${shape}${fixed?' fixed':''}" data-gid="${g.id}">
@@ -3152,6 +3221,16 @@ function fieldCard(t,g){
     <div class="fbench"><span class="meta">Bench</span>${bench.length?bench.map(p=>`<span class="fbp ${a[p.id]==='maybe'?'maybe':'in'}">${esc(shortName(p))}</span>`).join(''):'<span class="meta">Nobody, everyone who’s in has a spot</span>'}</div>
   </div>`;
 }
+/* where a slot sits, in words: "Line 1 LW", "Pair 2", "Goalie", or the spot's name */
+function spotWhere(t,lu,j){
+  if(t.sport==='hockey'){
+    if(j===15) return 'Goalie';
+    if(j>=9) return `Pair ${Math.floor((j-9)/2)+1} ${HOCKEY_D[(j-9)%2][2]}`;
+    return `Line ${Math.floor(j/3)+1} ${HOCKEY_SPOTS[j%3][2]}`;
+  }
+  const defs=luDefs(t,lu), d=defs?defs[j]:luSlots(t,lu)[j];
+  return d?(defs?(d[3]||d[2]):d[0]):'';
+}
 function openSpot(t,g,i){
   const lu=luOf(t,g)||{...autoLineup(t,g)}, a=availFor(t,g), sus=suspendedIds(t,g), defs=luDefs(t,lu), d=defs?defs[i]:luSlots(t,lu)[i], pref=defs?d[4]:d[1];
   const opts=sortPlayers(t,t.players.filter(p=>(a[p.id]==='in'||a[p.id]==='maybe')&&!sus.has(p.id))).sort((x,y)=>(pref.includes(y.pos)-pref.includes(x.pos)));
@@ -3159,7 +3238,7 @@ function openSpot(t,g,i){
   modalRoot().innerHTML=`<div class="overlay" data-act="close"><div class="modal" role="dialog" aria-modal="true" style="max-width:420px">
     <h2>${esc(defs?d[3]||d[2]:d[0])}</h2>
     ${custom?`<label class="fld"><span>Spot name</span><input class="inp" id="spotName" maxlength="4" value="${esc(d[2])}"></label>`:''}
-    <div class="spotlist">${opts.map(p=>`<button class="spotopt ${lu.slots[i]===p.id?'on':''}" data-act="fpick" data-v="${i}" data-p="${p.id}"><span class="fn">${esc(fullName(p))}</span><span class="meta">${esc(posName(t,p.pos))}${a[p.id]==='maybe'?' · maybe':''}${pref.includes(p.pos)?'':' · out of position'}</span></button>`).join('')||'<p class="meta">Nobody is in or maybe yet.</p>'}</div>
+    <div class="spotlist">${opts.map(p=>`<button class="spotopt ${lu.slots[i]===p.id?'on':''}" data-act="fpick" data-v="${i}" data-p="${p.id}"><span class="fn">${esc(fullName(p))}</span><span class="meta">${esc(posName(t,p.pos))}${a[p.id]==='maybe'?' · maybe':''}${pref.includes(p.pos)?'':' · out of position'}</span>${(()=>{const j=lu.slots.indexOf(p.id); return j<0?'<span class="where bench">Bench</span>':j===i?'<span class="where here">Here now</span>':`<span class="where">${esc(spotWhere(t,lu,j).split(' · ').pop())}</span>`;})()}</button>`).join('')||'<p class="meta">Nobody is in or maybe yet.</p>'}</div>
     <div class="actions" style="justify-content:space-between"><span class="cardact"><button class="btn" data-act="fpick" data-v="${i}" data-p="">Leave empty</button>${custom?`<button class="btn" data-act="fremove" data-v="${i}">Remove spot</button>`:''}</span><button class="btn" data-act="close">Close</button></div></div></div>`;
 }
 
@@ -3188,7 +3267,7 @@ function ringReply(t,g,me,s,h){
 function seasonList(t){
   const g0=nextGame(t), list=t.games.filter(g=>ours(t,g)).sort((a,b)=>a.date.localeCompare(b.date));
   return `<div class="card sidecard">${cardHd(esc(t.season||'Season'))}<div class="slist">${list.map(g=>{ const r=g.final?resultOf(t,g):null;
-    return `<button class="srow ${g0&&g.id===g0.id?'on':''}" data-act="tab" data-v="schedule"><span class="sd"><span>${esc(fmtDate(g.date))}</span><span class="sres ${r?r.l:''}">${g.cancelled?'Off':r?`${r.l} ${r.us}–${r.them}`:g0&&g.id===g0.id?'Next':esc(g.time||'')}</span></span><span class="so">${g.home===t.name?'vs':'@'} ${esc(oppOf(t,g))}</span></button>`; }).join('')}</div></div>`;
+    const on=UI.gsel?g.id===UI.gsel:g0&&g.id===g0.id; return `<button class="srow ${on?'on':''}" data-act="gsel" data-v="${g.id}" aria-current="${on}"><span class="sd"><span>${esc(fmtDate(g.date))}</span><span class="sres ${r?r.l:''}">${g.cancelled?'Off':r?`${r.l} ${r.us}–${r.them}`:g0&&g.id===g0.id?'Next':esc(g.time||'')}</span></span><span class="so">${g.home===t.name?'vs':'@'} ${esc(oppOf(t,g))}</span></button>`; }).join('')}</div></div>`;
 }
 function sideTable(t){
   const d=allDivs(t).find(x=>x.mine), rows=standings(t,d), byPts=['hockey','rugby','soccer'].includes(t.sport);
@@ -3203,8 +3282,10 @@ function sideLeaders(t){
 }
 const _viewNextW=viewNext;
 viewNext=function(t){
-  const inner=_viewNextW.apply(this,arguments);
-  if(!nextGame(t)) return inner;
+  const sel=UI.gsel&&t.games.find(x=>x.id===UI.gsel), g0=nextGame(t);
+  if(UI.gsel&&(!sel||(g0&&sel.id===g0.id))) UI.gsel=null;
+  const inner=UI.gsel?gamePage(t,sel):_viewNextW.apply(this,arguments);
+  if(!t.games.some(g=>ours(t,g))) return inner;
   return `<div class="g3"><aside class="g3s">${seasonList(t)}</aside><div class="g3m">${inner}</div><aside class="g3s">${sideTable(t)}${sideLeaders(t)}</aside></div>`;
 };
 
@@ -3224,14 +3305,14 @@ const MOON_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 
 function themeBtn(){ const light=document.documentElement.dataset.theme==='light';
   return `<button class="iconbtn themebtn" data-act="theme" aria-label="Switch to ${light?'dark':'light'} mode" title="${light?'Dark':'Light'} mode">${light?MOON_I:SUN_I}</button>`; }
 
-/* the wide layout only on the Game tab */
+/* the wide layout on every tab, so switching tabs never jumps */
 const _renderW=render;
-render=function(){ _renderW.apply(this,arguments); const app=document.getElementById('app'); if(app) app.classList.toggle('wide', S.tab==='next'); };
+render=function(){ _renderW.apply(this,arguments); const app=document.getElementById('app'); if(app) app.classList.add('wide'); };
 
 /* ---------- actions ---------- */
 const _extraAct2f=extraAct2;
 extraAct2=function(act,v,el,t,e){
-  const g=()=>nextGame(t);
+  const g=()=>selGame(t);
   switch(act){
     case 'funit': UI.unit=+v; render(); return false;
     case 'fpair': UI.pair=+v; render(); return false;
@@ -3243,8 +3324,11 @@ extraAct2=function(act,v,el,t,e){
     case 'fspot': if(window.__fdragMoved&&Date.now()-window.__fdragMoved<400) return false; openSpot(t,g(),+v); return false;
     case 'fpick': { const gg=g(), lu=luEnsure(t,gg), i=+v, pid=el.dataset.p||null, nm=document.getElementById('spotName');
       if(nm&&lu.custom&&lu.custom[i]) lu.custom[i][2]=nm.value.trim().slice(0,4)||lu.custom[i][2];
-      if(pid){ const j=lu.slots.indexOf(pid); if(j>=0&&j!==i) lu.slots[j]=lu.slots[i]||null; }
-      lu.slots[i]=pid; closeModal(); return true; }
+      let msg='';
+      if(pid){ const j=lu.slots.indexOf(pid); if(j>=0&&j!==i){ const prev=lu.slots[i]&&pById(t,lu.slots[i]), mover=pById(t,pid);
+        lu.slots[j]=lu.slots[i]||null;
+        msg=prev?`Swapped: ${mover.first} to ${spotWhere(t,lu,i)}, ${prev.first} to ${spotWhere(t,lu,j)}`:`${mover.first} moved from ${spotWhere(t,lu,j)} to ${spotWhere(t,lu,i)}`; } }
+      lu.slots[i]=pid; closeModal(); if(msg) toast(msg); return true; }
     case 'fadd': { const gg=g(), lu=luEnsure(t,gg); if(!lu.custom) return false; lu.custom.push([50,50,'X','Extra spot',[]]); lu.slots.push(null); toast('Spot added in the middle. Drag it where you want'); return true; }
     case 'fremove': { const gg=g(), lu=luEnsure(t,gg), i=+v; if(!lu.custom) return false; lu.custom.splice(i,1); lu.slots.splice(i,1); closeModal(); return true; }
   }
@@ -3269,6 +3353,96 @@ function relaxAll(){ document.querySelectorAll('.field').forEach(relaxField); }
 const _renderF=render;
 render=function(){ _renderF.apply(this,arguments); relaxAll(); };
 let _rzT=null; addEventListener('resize',()=>{ clearTimeout(_rzT); _rzT=setTimeout(relaxAll,120); });
+
+
+/* ================= round 14: game pages, side-by-side schedule ================= */
+UI.gsel=null;
+function selGame(t){ const g=UI.gsel&&t.games.find(x=>x.id===UI.gsel); return g||nextGame(t); }
+/* tapping any tab goes back to the next game */
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('[data-act=tab]')) UI.gsel=null; },true);
+
+function teamCol(t,name){ if(name===t.name) return jerseys(t).home.c; const o=(t.oppJerseys||{})[name]; return (o&&o.home&&o.home.c)||(t.cloud?'#5b4a86':demoJersey(name).home.c); }
+function lightCol(c){ const m=/^#?([0-9a-f]{6})$/i.exec(c||''); if(!m) return false; const n=parseInt(m[1],16); return (((n>>16)&255)*299+((n>>8)&255)*587+(n&255)*114)/1000>165; }
+function tBadge(t,name){ const c=teamCol(t,name), ini=name.split(/\s+/).filter(w=>/^[A-Za-z0-9]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'?';
+  return `<span class="tbadge" style="--tc:${c};--tt:${lightCol(c)?'#1d1530':'#fff'}" aria-hidden="true">${esc(ini)}</span>`; }
+function xMid(t,g){ const sp=SPORTS[t.sport], f=g.final;
+  const big=f?`${g.hs}<i>–</i>${g.as}`:g.cancelled?'Off':'vs';
+  const sub=g.cancelled?'Cancelled':g.tbd?'Postponed':f?(sp.tries&&g.ht!=null?`${g.ht}T – ${g.at}T`:g.ot?'Final · OT':'Final'):'Upcoming';
+  return `<span class="xmid ${f?'f':''}"><b>${big}</b><small>${sub}</small></span>`; }
+function xSide(t,name,win,lose,r){ const cls=`xside ${r?'r':'l'} ${win?'w':lose?'lo':''} ${name===t.name?'us':''}`, nm=`<span class="xnm">${esc(name)}</span>`;
+  return `<span class="${cls}">${r?nm+tBadge(t,name):tBadge(t,name)+nm}</span>`; }
+function matchup(t,g){ const f=g.final, hw=f&&g.hs>g.as, aw=f&&g.as>g.hs; return `<span class="xmu">${xSide(t,g.home,hw,aw,1)}${xMid(t,g)}${xSide(t,g.away,aw,hw,0)}</span>`; }
+const CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+viewSchedule=function(t){
+  if(UI.seasonView&&(t.past||[]).some(s=>s.season===UI.seasonView)) return subSeg([['schedule','Games'],['standings','Table']])+pastSeasonView(t,t.past.find(s=>s.season===UI.seasonView));
+  const dv=S.showAll?divSel(t,'sdiv'):allDivs(t).find(d=>d.mine), list=dv.games.filter(g=>S.showAll||ours(t,g)), byRound={}, org=isOrg(), g0=nextGame(t);
+  list.forEach(g=>(byRound[g.round] ||= []).push(g));
+  Object.values(byRound).forEach(gs=>gs.sort((a,b)=>a.date.localeCompare(b.date)||(ours(t,b)-ours(t,a))));
+  const row=g=>{ const o=ours(t,g), when=`<span class="xwhen"><b>${g.tbd?'TBD':esc(g.time||'')}</b><span>${esc((g.venue||'').split(',')[0])}</span></span>`,
+      tag=g.moved&&!g.cancelled?`<span class="gtag warn">Moved from ${fmtDate(g.moved)}</span>`:g0&&g.id===g0.id?'<span class="gtag nextt">Next</span>':'';
+    if(o) return `<button class="xrow ours" data-act="gsel" data-v="${g.id}" aria-label="Open ${esc(g.home)} vs ${esc(g.away)}">${when}${matchup(t,g)}<span class="xend">${tag}${CHEV}</span></button>`;
+    return `<div class="xrow">${when}${matchup(t,g)}<span class="xend">${tag}${org?`<button class="btn small" data-act="gmanage" data-v="${g.id}">Manage</button>`:''}</span></div>`; };
+  return subSeg([['schedule','Games'],['standings','Table']])+`<div class="card schedcard">
+    ${cardHd(`${esc(t.league)} · ${esc(t.season)}`, `${isCap()||isOrg()?`<button class="btn small" data-act="addgames">＋ Add games</button><button class="btn small" data-act="builder">🗓 Build a season</button>`:''}<button class="btn small" data-act="exportsched">⬇ Export</button><label class="chk"><input type="checkbox" data-act="showall" ${S.showAll?'checked':''}> Whole league</label>`)}
+    ${seasonPills(t)}${S.showAll?divPills(t,'sdiv'):''}${bannerFor(t)}
+    ${Object.entries(byRound).map(([r,gs])=>`<div class="roundhd">Round ${r} · ${gs[0].tbd?'Date TBD':fmtDate(gs[0].date)}</div>${gs.map(row).join('')}`).join('')}
+    <p class="note">${list.some(g=>ours(t,g))?'Tap one of your games to see its lineup, who played and the stats.':''}</p>
+  </div>`;
+};
+
+function gameStatsCard(t,g){
+  const line=(t.stats||{})[g.id]; if(!line) return '';
+  const st=SPORTS[t.sport].stats, f=st.fields.slice(0,4);
+  const rows=Object.entries(line).filter(([k])=>!k.startsWith('k:')).map(([pid,v])=>({p:pById(t,pid),v})).filter(r=>r.p&&f.some(x=>+r.v[x[0]]))
+    .sort((a,b)=>f.reduce((s,x)=>s+(+b.v[x[0]]||0),0)-f.reduce((s,x)=>s+(+a.v[x[0]]||0),0));
+  if(!rows.length) return '';
+  return `<div class="card">${cardHd('Stats this game', isCap()?`<button class="btn small" data-act="gstats" data-v="${g.id}">Edit stats</button>`:'')}
+    <div class="gstat" style="--n:${f.length}"><span class="h">Player</span>${f.map(x=>`<span class="h n">${esc(x[2])}</span>`).join('')}
+    ${rows.map(r=>`<span class="gp"><span class="fnm">${esc(r.p.first)}</span><b>${esc(r.p.last)}</b></span>${f.map(x=>`<span class="n">${+r.v[x[0]]||0}</span>`).join('')}`).join('')}</div></div>`;
+}
+function gamePage(t,g){
+  const cap=isCap(), org=isOrg(), f=g.final, g0=nextGame(t), done=f||g.cancelled||(g0?g.date<g0.date:true);
+  const m=f&&mvpOf(t,g.id), a=availFor(t,g)||{}, inn=sortPlayers(t,t.players.filter(p=>a[p.id]==='in')), may=sortPlayers(t,t.players.filter(p=>a[p.id]==='maybe'));
+  const acts=[];
+  if((cap||org)&&!g.cancelled) acts.push(`<button class="btn small" data-act="score" data-v="${g.id}">${f?'Edit score':'Enter score'}</button>`);
+  if(f&&cap&&t.players.length) acts.push(`<button class="btn small" data-act="gstats" data-v="${g.id}">${(t.stats||{})[g.id]?'Edit stats':'Add stats'}</button>`);
+  if(f&&cap&&!t.spirit[g.id]) acts.push(`<button class="btn small" data-act="spiritopen" data-v="${g.id}">🤝 Rate spirit</button>`);
+  if(f) acts.push(`<button class="btn small" data-act="recapgame" data-v="${g.id}">📣 Recap</button>`);
+  if(!f&&(cap||org)) acts.push(`<button class="btn small" data-act="gstatus" data-v="${g.id}">⛈ Cancel / move</button>`);
+  if(f&&!t.cloud&&!t.lineups[g.id]) t.lineups[g.id]=JSON.parse(JSON.stringify(autoLineup(t,g)));   /* demo teams: past games come with the lineup they played */
+  const lu=(done&&!t.lineups[g.id])||!fieldCard(t,g)?`<div class="card">${cardHd('Lineup', done&&cap&&!g.cancelled?'<button class="btn small" data-act="fauto">Fill it in</button>':'')}<p class="meta">${g.cancelled?'This game was cancelled.':done?'No lineup was saved for this game.':'Your captain hasn’t set the lineup for this game yet.'}</p></div>`:fieldCard(t,g);
+  const chips=(ps,c)=>ps.map(p=>`<span class="fbp ${c}">${esc(shortName(p))}</span>`).join('');
+  return `<div class="card gpage">${cardHd(`Round ${g.round} · ${g.tbd?'Date TBD':fmtDate(g.date,true)}`, `<button class="link" data-act="gback">‹ ${g0?'Next game':'Back'}</button>`)}
+      <div class="xmu big">${matchup(t,g).replace(/^<span class="xmu">|<\/span>$/g,'')}</div>
+      <p class="meta gline">${g.tbd?'Date TBD':esc(g.time||'')} · ${esc(g.venue||'')}${g.moved&&!g.cancelled?` · Moved from ${fmtDate(g.moved)}`:''}</p>
+      ${m&&m.p?`<p class="gline">🏆 MVP <b>${esc(fullName(m.p))}</b> <span class="meta">(${m.n} vote${m.n>1?'s':''})</span>${t.spirit[g.id]?` <span class="meta">· 🤝 Spirit given ${t.spirit[g.id].score}/5</span>`:''}</p>`:''}
+      ${acts.length?`<div class="actions">${acts.join('')}</div>`:''}
+    </div>
+    ${lu}
+    ${t.players.length&&!g.cancelled?`<div class="card">${cardHd(done?`Played · ${inn.length}`:`In · ${inn.length}${may.length?` · Maybe · ${may.length}`:''}`)}<div class="fbench">${inn.length||may.length?chips(inn,'in')+chips(may,'maybe'):`<span class="meta">${done?'Nobody marked themselves in for this one.':'Nobody has replied yet.'}</span>`}</div></div>`:''}
+    ${gameStatsCard(t,g)}`;
+}
+function openGManage(t,g){
+  modalRoot().innerHTML=`<div class="overlay" data-act="close"><div class="modal" role="dialog" aria-modal="true" style="max-width:420px">
+    <h2>${esc(g.home)} vs ${esc(g.away)}</h2><p class="meta">${g.tbd?'Date TBD':fmtDate(g.date,true)} · ${esc(g.time||'')}</p>
+    <div class="actions">${g.cancelled?'':`<button class="btn" data-act="score" data-v="${g.id}">${g.final?'Edit score':'Enter score'}</button>`}${!g.final?`<button class="btn" data-act="gstatus" data-v="${g.id}">⛈ Cancel / move</button>`:''}<button class="btn" data-act="close">Close</button></div></div></div>`;
+}
+const _extraAct2g=extraAct2;
+extraAct2=function(act,v,el,t,e){
+  switch(act){
+    case 'gsel': { const g0=nextGame(t); UI.gsel=g0&&v===g0.id?null:v; S.tab='next'; render(); scrollTo(0,0); return false; }
+    case 'gback': UI.gsel=null; render(); scrollTo(0,0); return false;
+    case 'gmanage': { const g=t.games.find(x=>x.id===v); if(g) openGManage(t,g); return false; }
+  }
+  return _extraAct2g(act,v,el,t,e);
+};
+
+/* every schedule row is as tall as its longest team name needs, and all rows match */
+function fitRows(){ document.querySelectorAll('.schedcard').forEach(c=>{ let m=0; c.querySelectorAll('.xrow .xnm').forEach(n=>{ m=Math.max(m,n.getBoundingClientRect().height); }); c.style.setProperty('--nmh',Math.ceil(m||18)+'px'); }); }
+const _renderX=render;
+render=function(){ _renderX.apply(this,arguments); fitRows(); };
+let _fitT; addEventListener('resize',()=>{ clearTimeout(_fitT); _fitT=setTimeout(fitRows,60); });
 
 /* ---------- load state (after every helper exists) ---------- */
 try{ S=JSON.parse(localStorage.getItem(KEY)); }catch(e){ S=null; }
