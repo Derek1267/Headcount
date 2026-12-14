@@ -43,7 +43,9 @@ Use **Reset demo** at the bottom of the page to start fresh.
 - Tap any game in the season list (or the schedule) for its own page: the lineup you played, who came, the MVP and that game's stats
 - When you change who plays a spot, each player shows where they already are (Line 1 LW, Pair 2, Bench) and swaps are spelled out
 - Custom lineups stop at the number of players your format allows on at once
-- Each tab remembers where you were, and on a laptop the tabs stay pinned to the top
+- Switching tabs never moves the tab bar: at the top you stay at the top, scrolled down the new tab starts right under it. On a laptop the tabs stay pinned to the top
+- Eight awards for every sport, from Golden boot and Red mist to Rim protector and Ace, plus a captain's pick for the play of the season (Puskás for soccer)
+- More stats: red cards in soccer and rugby, steals and blocks in basketball, catches and sacks in flag football, stolen bases in baseball
 - A light/dark switch next to the team name
 - Your own home and away jersey colours, with a clash warning against the other team's
 - Guest players for one night, MVP vote open to the whole roster
