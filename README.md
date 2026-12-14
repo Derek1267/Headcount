@@ -36,7 +36,8 @@ Use **Reset demo** at the bottom of the page to start fresh.
 **Game day**
 - One-tap In / Maybe / Out, and a live headcount that warns when you're short or missing a specialist (no goalie, no front row, no catcher…)
 - Coloured tally of who's in, maybe, out and hasn't replied
-- **Live scoring:** tap as goals and tries happen, and the final score and stats fill themselves in
+- **Live scoring:** every player who's in gets a tile with one-tap buttons (+2 / +3 / +1, Goal, Try, TD, Run…). Assists are one optional tap on a strip that pops up after a score, the other team's points sit under their score, and Undo is always one tap away. The final score and stats fill themselves in
+- A season recap card worth sharing: big record, last five, season MVP, award tiles and top performers
 - Lineups drawn on the real playing surface (rink, pitch, court, field or diamond). Pick a formation (soccer 4-4-2, 4-3-3, 3-5-2, 4-2-3-1, 5-3-2; rugby 15s/10s/7s; and more), or go Custom for exhibitions: drag players anywhere and add or rename spots. Hockey shows each line and D pair on the ice. Baseball keeps its batting order
 - One big "I'm in" button on phones, with a ring that fills as the team says yes
 - On a laptop the Game tab spreads out: the season down the left, standings and leaders down the right. Every tab uses the same full width, so nothing jumps when you switch

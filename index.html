@@ -700,6 +700,132 @@ button.xrow:hover{background:var(--surface2)}
 .tptiles{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));grid-auto-rows:1fr}
 .tptile .ell{white-space:normal;overflow:visible;text-overflow:clip}
 
+/* ---- round 17: layers: page < pinned tab bar < bottom nav < menus < pop-ups < toasts ---- */
+nav.tabs{z-index:30}
+.botnav{z-index:40}
+.menu{z-index:60}
+.overlay{z-index:100}
+.toast{z-index:120}
+.rbw{overflow-wrap:break-word}
+.rbw .rbm{font-weight:600;opacity:.7}
+/* ---- round 17: phone tables show one Name column (first over last), nothing cut off ---- */
+.mob{display:none}
+.nm2{display:flex;flex-direction:column;min-width:0}
+@media (max-width:600px){
+  .dsk{display:none}
+  .mob{display:inline}
+  .nm2 .ln2.mob{display:block;font-size:14px;line-height:18px;white-space:nowrap}
+  .nm2 .ell.fn{font-size:12px;font-weight:500;color:var(--muted);line-height:15px;overflow:visible;text-overflow:clip}
+  .ptable.avail .prow>span:nth-child(2){display:none}
+  .ptable.roster .prow>span:nth-child(3){display:none}
+  .ptable.cert .prow>span:nth-child(2){display:none}
+  .ptable.cert{grid-template-columns:minmax(0,1fr) 52px 72px 56px}
+  .ptable.cert .prow:not(.hd){min-height:52px}
+  .ptable.avail{grid-template-columns:minmax(0,1fr) 52px 112px}
+  .ptable.avail.ro{grid-template-columns:minmax(0,1fr) 52px 72px}
+  .ptable.roster{grid-template-columns:28px minmax(0,1fr) 48px 84px}
+  .ptable.roster.ro{grid-template-columns:28px minmax(0,1fr) 48px}
+  .ptable.avail .prow:not(.hd),.ptable.roster .prow:not(.hd){min-height:52px}
+  .teampick span.lg{white-space:normal;overflow:visible;text-overflow:clip;line-height:16px;min-height:32px}
+  .attn .ell{white-space:normal;overflow:visible;text-overflow:clip;line-height:17px}
+}
+@media (min-width:601px){ .xwhen span{white-space:normal;overflow-wrap:break-word;line-height:16px} .xwhen{white-space:normal} .xwhen b{white-space:nowrap} }
+@media (max-width:600px){ .xwhen{white-space:normal;flex-wrap:wrap} .xwhen span{white-space:normal} }
+/* ---- round 17: recap card ---- */
+.rc{border-radius:20px;padding:20px;margin-bottom:12px;background:radial-gradient(130% 70% at 100% 0%,rgba(245,180,0,.18),transparent 55%),linear-gradient(165deg,#2c1b57,#140e26 70%);border:1px solid #4a3b7d;color:#f3effb}
+.rc .meta,.rc span{color:inherit}
+.rchd{display:flex;align-items:center;gap:12px}
+.rchd .tbadge{width:46px;height:46px;border-radius:12px;font-size:16px}
+.rck{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f5b400}
+.rct{font:800 24px/1.15 "Bricolage Grotesque",sans-serif;overflow-wrap:break-word}
+.rcl{font-size:12.5px;opacity:.7;overflow-wrap:break-word}
+.rchero{text-align:center;margin:18px 0 14px}
+.rcrec{font:800 54px/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.rcsub{font-size:13px;opacity:.75;margin-top:6px}
+.rcform{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:10px;min-height:22px}
+.rcstk{font-size:12px;font-weight:700;opacity:.8;margin-left:6px;min-width:64px;text-align:left}
+.rcnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.rcnums div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 6px;text-align:center}
+.rcnums b{display:block;font:800 22px/1.1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.rcnums span{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.rcmvp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:12px;border-radius:14px;margin-bottom:10px;background:linear-gradient(90deg,rgba(245,180,0,.2),rgba(245,180,0,.06));border:1px solid rgba(245,180,0,.35)}
+.rcmvp .rce{font-size:32px;text-align:center}
+.rcml{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f5b400}
+.rcmn{font:800 20px/1.2 "Bricolage Grotesque",sans-serif;overflow-wrap:break-word}
+.rcmd{font-size:12px;opacity:.75}
+.rcm{font-weight:700;opacity:.65}
+.rcaw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.rca{display:grid;grid-template-rows:26px 14px 20px 16px;gap:3px;padding:10px;border-radius:12px;background:rgba(255,255,255,.07)}
+.rca .rce{font-size:20px;line-height:26px}
+.rcat{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7;white-space:nowrap;line-height:14px}
+.rcan{font-weight:800;font-size:14.5px;line-height:20px;white-space:nowrap}
+.rcad{font-size:11.5px;opacity:.7;white-space:nowrap;line-height:16px}
+.rctop{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:12px}
+.rctr{display:grid;grid-template-columns:18px minmax(0,96px) minmax(0,1fr) 34px;align-items:center;gap:8px;height:28px}
+.rcpos{font-weight:800;opacity:.6;font-size:12px}
+.rcpn{font-weight:700;font-size:13px;white-space:nowrap}
+.rcbar{height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.rcbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#9b6bff,#f5b400)}
+.rctr b{text-align:right;font-variant-numeric:tabular-nums}
+.rcft{text-align:center;font-size:11.5px;opacity:.55;margin-top:4px}
+@media (max-width:420px){
+  .rc{padding:14px}
+  .rca{grid-template-rows:24px 28px 20px 32px;padding:8px}
+  .rca .rce{font-size:18px;line-height:24px;overflow:hidden}
+  .rcat,.rcad{white-space:normal}
+  .rcad{line-height:16px}
+  .rctr{grid-template-columns:16px minmax(0,88px) minmax(0,1fr) 30px}
+}
+/* ---- round 17: live scoring ---- */
+.modal.live2{max-width:980px;width:100%;max-height:94vh;overflow:auto;padding-top:0}
+.lvtop{position:sticky;top:0;z-index:2;background:var(--surface);padding:14px 0 8px;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.lvhead .lvundo{margin-left:auto;color:var(--text);text-transform:none;letter-spacing:0}
+.lvboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:10px;margin-top:6px;text-align:center}
+.lvside{display:flex;flex-direction:column;align-items:center;min-width:0;gap:2px}
+.lvside .tn{font-size:13px;color:var(--muted);font-weight:700;line-height:16px;overflow-wrap:break-word;max-width:100%}
+.lvside.us .tn{color:var(--violet)}
+.lvside b{font:800 46px/1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.lvboard .dash{font:800 28px/46px "Bricolage Grotesque",sans-serif;color:var(--muted);margin-top:16px}
+.lvtb{display:grid;grid-template-columns:repeat(var(--n),minmax(0,64px));justify-content:center;gap:6px;margin-top:6px;width:100%}
+.lvtb .lvm{min-width:0;padding:0 4px}
+.lvm{height:34px;min-width:52px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.lvm:active,.lvb:active{transform:scale(.96)}
+.lvm.them{border-color:rgba(255,92,122,.45)}
+.lvstrip{margin-top:10px;padding:10px;border-radius:12px;background:rgba(155,107,255,.12);border:1px solid rgba(155,107,255,.35)}
+.lvsl{font-size:13px;margin-bottom:8px}
+.lvsc{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.lvsc button{flex:none;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.lvsc button i{font-style:normal;color:var(--muted);margin-right:5px;font-weight:600}
+.lvsc .lvskip{color:var(--muted)}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.lt{display:grid;grid-template-rows:40px 18px 48px auto;gap:6px;padding:10px;border-radius:14px;background:var(--surface2);border:1px solid var(--line)}
+.ltn{display:flex;flex-direction:column;justify-content:center;line-height:18px;min-width:0}
+.ltn i{font-style:normal;font-weight:800;color:var(--violet);margin-right:6px;font-variant-numeric:tabular-nums}
+.ltn .fnm{font-size:12px;color:var(--muted);white-space:nowrap}
+.ltn b{font-size:15px;white-space:nowrap}
+.lts{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ltb{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.lvb{height:48px;border-radius:11px;border:0;background:var(--violet);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.ltm{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.ltm .lvm{min-width:0;padding:0 4px}
+.lvmore{display:block;margin:10px 0}
+.lvact{position:sticky;bottom:0;background:var(--surface);padding:10px 0;margin-bottom:-4px;border-top:1px solid var(--line);justify-content:space-between}
+@media (max-width:600px){
+  .lvov{padding:0;align-items:stretch}
+  .modal.live2{max-height:100vh;height:100%;border-radius:0;padding:0 12px calc(8px + env(safe-area-inset-bottom))}
+  .lvtop{padding-top:calc(10px + env(safe-area-inset-top))}
+  .lvgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .lt{padding:8px;grid-template-rows:38px 16px 46px auto}
+  .lvb{height:46px;font-size:15px}
+  .ltm .lvm{height:32px;font-size:12px}
+  .modal.live2{padding-left:8px;padding-right:8px}
+  .lvgrid{gap:6px}
+  .lt{padding:6px}
+  .ltn b{font-size:14px}
+  .ltm{gap:4px}
+  .ltm .lvm{padding:0 2px;font-size:11.5px}
+  .lvside b{font-size:40px}
+}
 /* ---- round 16 ---- */
 html{overflow-anchor:none;scrollbar-gutter:stable}
 #app>main{min-height:100vh}
@@ -778,7 +904,8 @@ td.strk{font-weight:800}td.strk.W{color:var(--green)}td.strk.L,td.strk.O{color:v
 .bkt{display:grid;grid-template-columns:18px 32px minmax(0,1fr) auto;align-items:center;gap:10px;height:52px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;text-align:left;width:100%}
 button.bkt{cursor:pointer}button.bkt:hover{border-color:var(--violet)}
 .bks{font-size:12px;font-weight:800;color:var(--muted);text-align:center}
-.bkn{font-weight:700;min-width:0;line-height:18px}
+.bkn{font-weight:700;min-width:0;line-height:16px;overflow-wrap:break-word}
+@media (max-width:420px){ .bkt{gap:8px;padding:0 10px} .bkr{font-size:11px} }
 .bkr{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .bkt.us .bkn{color:var(--violet)}
 .bkt.win{border-color:var(--gold,#f5b400);box-shadow:inset 3px 0 0 var(--gold,#f5b400)}
@@ -1212,9 +1339,9 @@ function tally(t,g){
 function playerTable(t,g,editable){
   const a=availFor(t,g), sus=suspendedIds(t,g);
   return `<div class="ptable avail ${editable?'':'ro'}" role="table">
-    <div class="prow hd" role="row"><span>${H('First name','First')}</span><span>${H('Last name','Last')}</span><span>${H('Position','Pos')}</span><span class="typec">Type</span><span class="stc">Status</span>${editable?'<span class="r">Set</span>':''}</div>
+    <div class="prow hd" role="row"><span><span class="dsk">${H('First name','First')}</span><span class="mob">Name</span></span><span>${H('Last name','Last')}</span><span>${H('Position','Pos')}</span><span class="typec">Type</span><span class="stc">Status</span>${editable?'<span class="r">Set</span>':''}</div>
     ${sortPlayers(t,forGame(t,g)).map(p=>{const s=a[p.id];return `<div class="prow" role="row" data-pid="${p.id}">
-      <span><span class="ell fn">${esc(p.first)}</span>${capTag(t,p)}${p.guest?'<span class="gtag guest">GUEST</span>':''}</span>
+      <span><span class="nm2"><span class="ell fn">${esc(p.first)}${capTag(t,p)}${p.guest?'<span class="gtag guest">GUEST</span>':''}</span><b class="ln2 mob">${esc(p.last)}${subM(p)}${sus.has(p.id)?'<span class="susp" title="Suspended this game">SUSP</span>':''}</b></span></span>
       <span><span class="ell">${esc(p.last)}</span>${subM(p)}${sus.has(p.id)?'<span class="susp" title="Suspended this game">SUSP</span>':''}</span>
       <span>${posChip(t,p)}</span>
       <span class="typec">${p.sub?'<span class="subtag">SUB</span>':'<span class="regtag">Regular</span>'}</span>
@@ -1336,10 +1463,10 @@ function viewRoster(t){
   const sp=SPORTS[t.sport], cap=isCap();
   return `${claimRequestsCard(t)}<div class="card">${cardHd(`${rosterOnly(t).filter(p=>!p.sub).length} regulars · ${rosterOnly(t).filter(p=>p.sub).length} subs`, cap?'<button class="btn small" data-act="paste">📋 Paste a roster</button>':'')}
     ${t.players.length?`<div class="ptable roster ${cap?'':'ro'}" role="table">
-      <div class="prow hd" role="row"><span class="numc">#</span><span>${H('First name','First')}</span><span>${H('Last name','Last')}</span><span>${H('Position','Pos')}</span><span class="wx n">GP</span><span class="wx n">Att</span><span class="typec">Type</span>${cap?'<span class="r">Edit</span>':''}</div>
+      <div class="prow hd" role="row"><span class="numc">#</span><span><span class="dsk">${H('First name','First')}</span><span class="mob">Name</span></span><span>${H('Last name','Last')}</span><span>${H('Position','Pos')}</span><span class="wx n">GP</span><span class="wx n">Att</span><span class="typec">Type</span>${cap?'<span class="r">Edit</span>':''}</div>
       ${sortPlayers(t,rosterOnly(t)).map(p=>`<div class="prow" role="row">
         <span class="numc">${p.num!=null?`<span class="jn">${p.num}</span>`:'<span class="meta">–</span>'}</span>
-        <span>${avatar(t,p,22)}<span class="ell fn">${esc(p.first)}</span>${capTag(t,p)}${t.claims[p.id]?'<span class="lockic" title="Linked to a phone" aria-label="Linked to a phone">🔒</span>':''}</span><span><span class="ell">${esc(p.last)}</span>${subM(p)}</span><span>${posChip(t,p)}${handTag(t,p)}</span>${rosterExtra(t,p)}
+        <span>${avatar(t,p,22)}<span class="nm2"><span class="ell fn">${esc(p.first)}${capTag(t,p)}${t.claims[p.id]?'<span class="lockic" title="Linked to a phone" aria-label="Linked to a phone">🔒</span>':''}</span><b class="ln2 mob">${esc(p.last)}${subM(p)}</b></span></span><span><span class="ell">${esc(p.last)}</span>${subM(p)}</span><span>${posChip(t,p)}${handTag(t,p)}</span>${rosterExtra(t,p)}
         <span class="typec">${p.sub?'<span class="subtag">SUB</span>':'<span class="regtag">Regular</span>'}</span>
         ${cap?`<span class="r ract"><button class="btn small" data-act="pedit" data-v="${p.id}" aria-label="Edit ${esc(p.first)} ${esc(p.last)}">Edit</button><button class="btn small danger x" data-act="remove" data-v="${p.id}" aria-label="Remove ${esc(p.first)} ${esc(p.last)}">✕</button></span>`:''}
       </div>`).join('')}</div>`:'<p class="meta">No players yet.</p>'}
@@ -1766,8 +1893,8 @@ function certCard(t){
   const cap=isCap(), ps=sortPlayers(t,rosterOnly(t)), tick=(p,k)=>cap?`<button class="ck ${p.cert[k]?'on':''}" data-act="cert" data-p="${p.id}" data-v="${k}" aria-pressed="${!!p.cert[k]}" aria-label="${esc(p.first)} ${k==='fr'?'front row':'lock'} trained">${p.cert[k]?'✓':''}</button>`:(p.cert[k]?'<span class="st in">✓</span>':'<span class="meta">–</span>');
   return `<div class="card">${cardHd('🛡️ Scrum safety')}
     <p class="meta" style="margin:-4px 0 12px">The headcount only counts players marked as trained, wherever they normally play. A back who’s trained at lock counts toward locks.</p>
-    <div class="ptable cert" role="table"><div class="prow hd" role="row"><span>${H('First name','First')}</span><span>${H('Last name','Last')}</span><span>${H('Position','Pos')}</span><span class="c">Front row</span><span class="c">Lock</span></div>
-    ${ps.map(p=>`<div class="prow" role="row"><span><span class="ell fn">${esc(p.first)}</span></span><span><span class="ell">${esc(p.last)}</span>${subM(p)}</span><span>${posChip(t,p)}</span><span class="c">${tick(p,'fr')}</span><span class="c">${tick(p,'lk')}</span></div>`).join('')}</div></div>`;
+    <div class="ptable cert" role="table"><div class="prow hd" role="row"><span><span class="dsk">${H('First name','First')}</span><span class="mob">Name</span></span><span>${H('Last name','Last')}</span><span>${H('Position','Pos')}</span><span class="c">Front row</span><span class="c">Lock</span></div>
+    ${ps.map(p=>`<div class="prow" role="row"><span><span class="nm2"><span class="ell fn">${esc(p.first)}</span><b class="ln2 mob">${esc(p.last)}${subM(p)}</b></span></span><span><span class="ell">${esc(p.last)}</span>${subM(p)}</span><span>${posChip(t,p)}</span><span class="c">${tick(p,'fr')}</span><span class="c">${tick(p,'lk')}</span></div>`).join('')}</div></div>`;
 }
 
 /* ---------- badges + recap ---------- */
@@ -1816,7 +1943,7 @@ function openRecap(t){
   modalRoot().innerHTML=`<div class="overlay" data-act="close"><div class="modal recapm" role="dialog" aria-modal="true" style="max-width:440px">
     <div class="recap"><div class="rk">${sp.emoji} Season recap</div><div class="rt">${esc(t.name)}</div><div class="rl">${esc(t.league)}</div>
       <div class="rstats"><div><b>${rec}</b><span>Record</span></div><div><b>${ord(i+1)}</b><span>of ${rows.length}</span></div><div><b>${sp.ties||t.sport==='hockey'?r.pts:pct(r.pct)}</b><span>${sp.ties||t.sport==='hockey'?'Points':'Win %'}</span></div></div>
-      ${b.map(([e,title,ps,det])=>`<div class="rb"><span class="re" aria-hidden="true">${e}</span><div><div class="rbt">${esc(title)} <span>· ${esc(det)}</span></div><div class="rbw">${esc(whoText(ps))}</div></div></div>`).join('')}
+      ${b.map(([e,title,ps,det])=>`<div class="rb"><span class="re" aria-hidden="true">${e}</span><div><div class="rbt">${esc(title)} <span>· ${esc(det)}</span></div><div class="rbw">${ps.length>3?`${esc(whoText(ps.slice(0,3)))} <span class="rbm">+${ps.length-3} more</span>`:esc(whoText(ps))}</div></div></div>`).join('')}
       <div class="rf">Who’s in, who won, who’s buying · Headcount</div></div>
     <p class="note">Screenshot the card to share it, or copy the text version for the group chat.</p>
     <div class="recaptext" id="recapPreview">${esc(text)}</div>
@@ -3550,7 +3677,7 @@ extraAct2=function(act,v,el,t,e){
 };
 
 /* every schedule row is as tall as its longest team name needs, and all rows match */
-function fitRows(){ document.querySelectorAll('.schedcard').forEach(c=>{ let m=0; c.querySelectorAll('.xrow .xnm').forEach(n=>{ m=Math.max(m,n.getBoundingClientRect().height); }); c.style.setProperty('--nmh',Math.ceil(m||18)+'px'); }); }
+function fitRows(){ document.querySelectorAll('.schedcard').forEach(c=>{ let m=0; c.querySelectorAll('.xrow .xnm').forEach(n=>{ m=Math.max(m,n.getBoundingClientRect().height); }); if(innerWidth>600) c.querySelectorAll('.xrow .xwhen').forEach(n=>{ m=Math.max(m,n.getBoundingClientRect().height); }); c.style.setProperty('--nmh',Math.ceil(m||18)+'px'); }); }
 const _renderX=render;
 render=function(){ _renderX.apply(this,arguments); fitRows(); };
 let _fitT; addEventListener('resize',()=>{ clearTimeout(_fitT); _fitT=setTimeout(fitRows,60); });
@@ -3728,6 +3855,118 @@ extraAct2=function(act,v,el,t,e){
 
 /* wide-only table columns: redraw when the window crosses the wide breakpoint */
 let _wideNow=innerWidth>=1100; addEventListener('resize',()=>{ const w=innerWidth>=1100; if(w!==_wideNow){ _wideNow=w; render(); } });
+
+/* ================= round 17: one-tap live scoring ================= */
+/* each scoring action: l = log label, s = button label, k = 'big' (on the tile), 'mini' (small on the tile) or 'team' (beside our score) */
+Object.assign(LIVE,{
+  hockey:{us:[{l:'Goal',s:'Goal',pts:1,stat:'g',assists:2,k:'big'},{l:'Assist',s:'Ast',pts:0,stat:'a',k:'mini'},{l:'Penalty (2 min)',s:'PIM',pts:0,stat:'pim',v:2,k:'mini'}],them:[{l:'Goal',s:'+ Goal',pts:1}]},
+  soccer:{us:[{l:'Goal',s:'Goal',pts:1,stat:'g',assists:1,k:'big'},{l:'Assist',s:'Ast',pts:0,stat:'a',k:'mini'},{l:'Yellow card',s:'YC',pts:0,stat:'yc',k:'mini'},{l:'Red card',s:'RC',pts:0,stat:'rc',k:'mini'}],them:[{l:'Goal',s:'+ Goal',pts:1}]},
+  rugby:{us:[{l:'Try +5',s:'Try',pts:5,stat:'tr',try:1,k:'big'},{l:'Conversion +2',s:'Con',pts:2,stat:'con',k:'big'},{l:'Penalty goal +3',s:'Pen',pts:3,stat:'pen',k:'big'},{l:'Yellow card',s:'YC',pts:0,stat:'yc',k:'mini'},{l:'Red card',s:'RC',pts:0,stat:'rc',k:'mini'}],them:[{l:'Try +5',s:'Try',pts:5,try:1},{l:'Conversion +2',s:'Con',pts:2},{l:'Penalty +3',s:'Pen',pts:3}]},
+  basketball:{us:[{l:'+2',s:'+2',pts:2,stat:'pts',v:2,assists:1,k:'big'},{l:'+3',s:'+3',pts:3,stat:'pts',v:3,assists:1,k:'big'},{l:'Free throw +1',s:'+1',pts:1,stat:'pts',v:1,k:'big'},{l:'Rebound',s:'Reb',pts:0,stat:'reb',k:'mini'},{l:'Assist',s:'Ast',pts:0,stat:'ast',k:'mini'},{l:'Steal',s:'Stl',pts:0,stat:'stl',k:'mini'},{l:'Block',s:'Blk',pts:0,stat:'blk',k:'mini'}],them:[{l:'+2',s:'+2',pts:2},{l:'+3',s:'+3',pts:3},{l:'+1',s:'+1',pts:1}]},
+  football:{us:[{l:'Touchdown +6',s:'TD',pts:6,stat:'td',k:'big'},{l:'Catch',s:'CTH',pts:0,stat:'rec',k:'mini'},{l:'Interception',s:'INT',pts:0,stat:'int',k:'mini'},{l:'Flag pull',s:'FLG',pts:0,stat:'flg',k:'mini'},{l:'Sack',s:'SK',pts:0,stat:'sk',k:'mini'},{l:'Extra point +1',s:'XP +1',pts:1,k:'team'},{l:'Extra points +2',s:'XP +2',pts:2,k:'team'}],them:[{l:'Touchdown +6',s:'TD',pts:6},{l:'+1',s:'+1',pts:1},{l:'+2',s:'+2',pts:2}]},
+  baseball:{us:[{l:'Run scores',s:'Run',pts:1,stat:'r',rbi:1,k:'big'},{l:'Hit',s:'Hit',pts:0,stat:'h',k:'big'},{l:'Home run',s:'HR',pts:1,stat:'hr',hr:1,rbi:0,k:'big'},{l:'Stolen base',s:'SB',pts:0,stat:'sb',k:'mini'}],them:[{l:'Run',s:'+ Run',pts:1}]}
+});
+LIVE.hockey.ver=LIVE.soccer.ver=LIVE.rugby.ver=LIVE.basketball.ver=LIVE.football.ver=LIVE.baseball.ver=2;
+/* games started before this update used the old button list: drop events that no longer match */
+function liveFix(t){ const L=t.live; if(!L) return; if(L.v!==2){ L.ev=[]; L.v=2; } }
+liveScore=function(t){ const L=t.live, cfg=LIVE[t.sport]; let us=0,them=0,ut=0,tt=0;
+  L.ev.forEach(e=>{ const b=(e.side==='us'?cfg.us:cfg.them)[e.b]; if(!b) return; if(e.side==='us'){ us+=b.pts; if(b.try) ut++; } else { them+=b.pts; if(b.try) tt++; } }); return {us,them,ut,tt}; };
+const LVSUM={
+  hockey:c=>`${c.g||0} G · ${c.a||0} A${c.pim?` · ${c.pim} PIM`:''}`,
+  soccer:c=>`${c.g||0} G · ${c.a||0} A${c.yc?' · 🟨'.repeat(Math.min(c.yc,2)):''}${c.rc?' · 🟥':''}`,
+  rugby:c=>`${(c.tr||0)*5+(c.con||0)*2+(c.pen||0)*3} PTS${c.tr?` · ${c.tr} T`:''}${c.yc?' · 🟨':''}${c.rc?' · 🟥':''}`,
+  basketball:c=>`${c.pts||0} PTS · ${c.reb||0} REB · ${c.ast||0} AST`,
+  football:c=>`${c.td||0} TD${c.rec?` · ${c.rec} CTH`:''}${c.int?` · ${c.int} INT`:''}${c.flg?` · ${c.flg} FLG`:''}`,
+  baseball:c=>`${c.r||0} R · ${c.h||0} H${c.hr?` · ${c.hr} HR`:''}${c.rbi?` · ${c.rbi} RBI`:''}`
+};
+function liveCounts(t){ const cfg=LIVE[t.sport], c={}, A=t.sport==='basketball'?'ast':'a';
+  t.live.ev.filter(e=>e.side==='us').forEach(e=>{ const b=cfg.us[e.b]; if(!b) return;
+    if(e.pid&&b.stat){ const o=(c[e.pid] ||= {}); o[b.stat]=(o[b.stat]||0)+(b.v||1); if(b.hr){ o.h=(o.h||0)+1; o.r=(o.r||0)+1; o.rbi=(o.rbi||0)+1; } }
+    (e.a||[]).forEach(id=>{ const o=(c[id] ||= {}); o[A]=(o[A]||0)+1; });
+    if(e.rbi){ const o=(c[e.rbi] ||= {}); o.rbi=(o.rbi||0)+1; } });
+  return c; }
+UI.lvStrip=null; UI.lvMore=false;
+renderLive=function(){
+  const t=team(); liveFix(t);
+  const L=t.live, g=findGame(t,L.gid), cfg=LIVE[t.sport], sc=liveScore(t), sp=SPORTS[t.sport], kp=sp.stats.keeper, a=availFor(t,g);
+  const old=document.querySelector('.modal.live2'), keep=old?old.scrollTop:0;
+  const skip=p=>kp&&!kp.both&&p.pos===kp.pos;   /* goalies and keepers don't score here */
+  const ins=sortPlayers(t,t.players.filter(p=>a[p.id]==='in'&&!skip(p))), outs=sortPlayers(t,t.players.filter(p=>a[p.id]!=='in'&&!skip(p)));
+  const cnt=liveCounts(t), big=cfg.us.map((b,i)=>[b,i]).filter(([b])=>b.k==='big'), mini=cfg.us.map((b,i)=>[b,i]).filter(([b])=>b.k==='mini'), team_=cfg.us.map((b,i)=>[b,i]).filter(([b])=>b.k==='team');
+  const tile=p=>`<div class="lt"><div class="ltn"><span class="fnm">${p.num!=null?`<i>${p.num}</i>`:''}${esc(p.first)}</span><b>${esc(p.last||p.first)}</b></div>
+      <div class="lts">${LVSUM[t.sport](cnt[p.id]||{})}</div>
+      <div class="ltb" style="--n:${big.length}">${big.map(([b,i])=>`<button class="lvb" data-act="lvq" data-p="${p.id}" data-v="${i}" aria-label="${esc(b.l)} for ${esc(fullName(p))}">${esc(b.s)}</button>`).join('')}</div>
+      ${mini.length?`<div class="ltm" style="--n:${mini.length}">${mini.map(([b,i])=>`<button class="lvm" data-act="lvq" data-p="${p.id}" data-v="${i}" aria-label="${esc(b.l)} for ${esc(fullName(p))}">${esc(b.s)}</button>`).join('')}</div>`:''}</div>`;
+  const S_=UI.lvStrip, sev=S_&&L.ev.find(e=>e.id===S_.id), sb=sev&&cfg.us[sev.b], scorer=sev&&pById(t,sev.pid);
+  const strip=sev?(()=>{ const taken=new Set([sev.pid,...(sev.a||[]),sev.rbi].filter(Boolean)), lab=S_.k==='rbi'?'RBI by?':`Assist${S_.max>1?` ${(sev.a||[]).length+1}`:''}?`;
+      return `<div class="lvstrip"><div class="lvsl"><b>${esc(sb.l)}</b> · ${esc(scorer?shortName(scorer):'')} — ${lab}</div>
+        <div class="lvsc">${[...ins,...outs].filter(p=>!taken.has(p.id)&&(ins.includes(p)||cnt[p.id])).map(p=>`<button data-act="lvas" data-v="${p.id}">${p.num!=null?`<i>${p.num}</i>`:''}${esc(shortName(p))}</button>`).join('')}<button class="lvskip" data-act="lvasx">${S_.k==='rbi'?'No RBI':'No assist'}</button></div></div>`; })():'';
+  const evTxt=e=>{ const b=(e.side==='us'?cfg.us:cfg.them)[e.b]; if(!b) return ''; const p=e.pid&&pById(t,e.pid);
+    return `${e.side==='us'?`<b>${esc(t.name)}</b>`:esc(oppOf(t,g))} · ${esc(b.l)}${p?` · ${esc(shortName(p))}`:''}${e.a&&e.a.length?` <span class="meta">(${e.a.map(id=>esc(shortName(pById(t,id)))).join(', ')})</span>`:''}${e.rbi?` <span class="meta">· RBI ${esc(shortName(pById(t,e.rbi)))}</span>`:''}`; };
+  const log=[...L.ev].reverse(), shown=UI.lvLog?log:log.slice(0,4);
+  modalRoot().innerHTML=`<div class="overlay lvov"><div class="modal live live2" role="dialog" aria-modal="true" aria-label="Live scoring">
+    <div class="lvtop">
+      <div class="lvhead"><span class="lvdot" aria-hidden="true"></span> Live · ${fmtDate(g.date)}<button class="btn small lvundo" data-act="lvundo" ${L.ev.length?'':'disabled'}>↶ Undo</button></div>
+      <div class="lvboard">
+        <div class="lvside us"><span class="tn">${esc(t.name)}</span><b>${sc.us}</b>${sp.tries?`<span class="meta sm">${sc.ut} tr${sc.ut===1?'y':'ies'}</span>`:'<span class="meta sm">&nbsp;</span>'}${team_.length?`<div class="lvtb" style="--n:${team_.length}">${team_.map(([b,i])=>`<button class="lvm" data-act="lvq" data-v="${i}">${esc(b.s)}</button>`).join('')}</div>`:''}</div>
+        <span class="dash">–</span>
+        <div class="lvside them"><span class="tn">${esc(oppOf(t,g))}</span><b>${sc.them}</b>${sp.tries?`<span class="meta sm">${sc.tt} tr${sc.tt===1?'y':'ies'}</span>`:'<span class="meta sm">&nbsp;</span>'}<div class="lvtb" style="--n:${cfg.them.length}">${cfg.them.map((b,i)=>`<button class="lvm them" data-act="lvthem" data-v="${i}" aria-label="${esc(oppOf(t,g))} ${esc(b.l)}">${esc(b.s||b.l)}</button>`).join('')}</div></div>
+      </div>
+      ${strip}
+    </div>
+    <div class="lvgrid">${ins.map(tile).join('')}</div>
+    ${outs.length?`<button class="link lvmore" data-act="lvmore">${UI.lvMore?'Hide':'Show'} ${outs.length} not marked in</button>${UI.lvMore?`<div class="lvgrid">${outs.map(tile).join('')}</div>`:''}`:''}
+    <h3 class="mh">Play by play</h3><div class="lvlog">${log.length?shown.map(e=>`<div class="lvev"><span>${evTxt(e)}</span><button class="link x" data-act="lvdel" data-v="${e.id}" aria-label="Remove this event">✕</button></div>`).join(''):'<p class="meta">Tap a button on a player when something happens.</p>'}
+      ${log.length>4?`<button class="link" data-act="lvlog">${UI.lvLog?'Show less':`Show all ${log.length}`}</button>`:''}</div>
+    <div class="err" id="err"></div>
+    <div class="actions lvact"><button class="btn" data-act="lvhide">Minimize</button><span class="cardact"><button class="btn danger" data-act="lvquit">Discard</button><button class="btn primary" data-act="lvfinish">Finish game</button></span></div></div></div>`;
+  const m=document.querySelector('.modal.live2'); if(m) m.scrollTop=keep;
+};
+const _extraAct2lv=extraAct2;
+extraAct2=function(act,v,el,t,e){
+  switch(act){
+    case 'live': { const g=nextGame(t); if(!t.live||t.live.gid!==g.id) t.live={gid:g.id, ev:[], v:2}; UI.lvStrip=null; save(); renderLive(); return false; }
+    case 'lvq': { liveFix(t); const b=LIVE[t.sport].us[+v]; if(!b) return false; const ev={id:uid(), side:'us', b:+v, pid:el.dataset.p||null, a:[]}; t.live.ev.push(ev);
+      UI.lvStrip=ev.pid&&(b.assists||b.rbi)?{id:ev.id, k:b.rbi?'rbi':'a', max:b.assists||1}:null; save(); renderLive(); return false; }
+    case 'lvthem': liveFix(t); t.live.ev.push({id:uid(), side:'them', b:+v}); UI.lvStrip=null; save(); renderLive(); return false;
+    case 'lvas': { const S_=UI.lvStrip, ev=S_&&t.live.ev.find(x=>x.id===S_.id); if(!ev) return false;
+      if(S_.k==='rbi'){ ev.rbi=v; UI.lvStrip=null; } else { (ev.a ||= []).push(v); if(ev.a.length>=S_.max) UI.lvStrip=null; } save(); renderLive(); return false; }
+    case 'lvasx': UI.lvStrip=null; renderLive(); return false;
+    case 'lvundo': { const last=t.live.ev.pop(); if(last&&UI.lvStrip&&UI.lvStrip.id===last.id) UI.lvStrip=null; save(); renderLive(); return false; }
+    case 'lvmore': UI.lvMore=!UI.lvMore; renderLive(); return false;
+    case 'lvlog': UI.lvLog=!UI.lvLog; renderLive(); return false;
+    case 'lvdel': t.live.ev=t.live.ev.filter(x=>x.id!==v); if(UI.lvStrip&&UI.lvStrip.id===v) UI.lvStrip=null; save(); renderLive(); return false;
+  }
+  return _extraAct2lv(act,v,el,t,e);
+};
+
+/* ================= round 17: season recap card ================= */
+openRecap=function(t){
+  const d=allDivs(t).find(x=>x.mine), rows=standings(t,d), i=Math.max(0,rows.findIndex(r=>r.team===t.name)), r=rows[i]||{w:0,l:0,d:0,otl:0,gf:0,ga:0,diff:0,pts:0,pct:0}, sp=SPORTS[t.sport];
+  const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+  const won=badges(t).filter(x=>x[2].length), mvp=won.find(x=>x[1]==='MVP race'), rest=won.filter(x=>x!==mvp);
+  const tiles=rest.slice(0, rest.length>=6?6:rest.length>=4?4:rest.length>=2?2:rest.length);
+  const f=teamForm(t,d,t.name), ss=seasonStats(t), A=AWARDS[t.sport], [,,mainFn,unit]=A.list[0];
+  const top=ss.sk.map(x=>({p:x.p,v:Number(mainFn(x))||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,3), mx=top.length?top[0].v:1;
+  const byPts=sp.ties||t.sport==='hockey'||t.sport==='rugby';
+  const forL={rugby:'Points for',basketball:'Points for',football:'Points for',baseball:'Runs for'}[t.sport]||'Goals for', agL=forL.replace('for','against');
+  const who=ps=>ps.length>2?`${esc(shortName(ps[0]))} <span class="rcm">+${ps.length-1}</span>`:esc(whoText(ps));
+  const text=`${sp.emoji} ${t.name} · ${t.league}${t.season?' · '+t.season:''}\nRecord ${recTxt(t,r)} · ${ord(i+1)} of ${rows.length}${byPts?` · ${r.pts} pts`:''}\n\n${won.map(x=>`${x[0]} ${x[1]}: ${whoText(x[2])} (${x[3]})`).join('\n')}\n\nTracked on Headcount`;
+  modalRoot().innerHTML=`<div class="overlay" data-act="close"><div class="modal recapm" role="dialog" aria-modal="true" aria-label="Season recap" style="max-width:460px">
+    <div class="rc">
+      <div class="rchd">${tBadge(t,t.name)}<div><div class="rck">${sp.emoji} Season recap${t.season?` · ${esc(t.season)}`:''}</div><div class="rct">${esc(t.name)}</div><div class="rcl">${esc(t.league)}</div></div></div>
+      <div class="rchero"><div class="rcrec">${recTxt(t,r)}</div><div class="rcsub">${ord(i+1)} of ${rows.length}${byPts?` · ${r.pts} pt${r.pts===1?'':'s'}`:` · ${pct(r.pct)}`}</div>
+        <div class="rcform" aria-label="Last five results">${[...Array(5)].map((_,k)=>{ const x=f.l5[k]; return `<i class="l5 ${x||'e'}">${x?(x==='O'?'OT':x):''}</i>`; }).join('')}<span class="rcstk">${f.streak!=='–'?`Streak ${f.streak}`:''}</span></div></div>
+      <div class="rcnums" aria-label="${esc(forL)} ${r.gf}, ${esc(agL)} ${r.ga}"><div><b>${r.gf}</b><span>For</span></div><div><b>${r.ga}</b><span>Against</span></div><div><b>${sgn(r.diff)}</b><span>Diff</span></div></div>
+      ${mvp?`<div class="rcmvp"><span class="rce" aria-hidden="true">🏆</span><div><div class="rcml">Season MVP${mvp[2].length>1?` · ${mvp[2].length}-way tie`:''}</div><div class="rcmn">${who(mvp[2])}</div><div class="rcmd">${esc(mvp[3])}</div></div></div>`:''}
+      ${tiles.length?`<div class="rcaw">${tiles.map(([e,title,ps,det])=>`<div class="rca"><span class="rce" aria-hidden="true">${e}</span><div class="rcat">${esc(title)}</div><div class="rcan">${ps.length>1?`${esc(shortName(ps[0]))} <span class="rcm">+${ps.length-1}</span>`:esc(shortName(ps[0]))}</div><div class="rcad">${esc(det)}</div></div>`).join('')}</div>`:''}
+      ${top.length?`<div class="rctop"><div class="rcml">Top ${esc(unit)}</div>${top.map((x,k)=>`<div class="rctr"><span class="rcpos">${k+1}</span><span class="rcpn">${esc(shortName(x.p))}</span><span class="rcbar"><i style="width:${Math.round(x.v/mx*100)}%"></i></span><b>${x.v}</b></div>`).join('')}</div>`:''}
+      <div class="rcft">Who’s in, who won, who’s buying · Headcount</div>
+    </div>
+    <p class="note">Screenshot the card to share it, or copy the text version for the group chat.</p>
+    <textarea id="recapText" hidden>${esc(text)}</textarea>
+    <div class="actions" style="justify-content:flex-end"><button class="btn" data-act="close">Close</button><button class="btn primary" data-act="copytext" data-v="recapText">Copy text</button></div></div></div>`;
+};
 
 /* ---------- load state (after every helper exists) ---------- */
 try{ S=JSON.parse(localStorage.getItem(KEY)); }catch(e){ S=null; }
