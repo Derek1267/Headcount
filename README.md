@@ -42,6 +42,8 @@ Use **Reset demo** at the bottom of the page to start fresh.
 - On a laptop the Game tab spreads out: the season down the left, standings and leaders down the right. Every tab uses the same full width, so nothing jumps when you switch
 - Tap any game in the season list (or the schedule) for its own page: the lineup you played, who came, the MVP and that game's stats
 - When you change who plays a spot, each player shows where they already are (Line 1 LW, Pair 2, Bench) and swaps are spelled out
+- Custom lineups stop at the number of players your format allows on at once
+- Each tab remembers where you were, and on a laptop the tabs stay pinned to the top
 - A light/dark switch next to the team name
 - Your own home and away jersey colours, with a clash warning against the other team's
 - Guest players for one night, MVP vote open to the whole roster
@@ -57,7 +59,9 @@ Use **Reset demo** at the bottom of the page to start fresh.
 - Suspensions, both automatic (penalty minutes, yellow cards) and manual
 
 **Season**
-- Schedule laid out side by side (home, score, away) with each team's colours, plus rainouts and postponements
+- Schedule laid out side by side, home team always on the left, with each team's colours, plus rainouts and postponements
+- Standings show home and away records, the last five results and current streak on wider screens
+- Playoff bracket with the champion in the middle
 - **Add games by hand** one at a time, or paste the schedule your league already sent ("Nov 27 8:30 PM vs Sin Bin Sinners, Northside Arena")
 - Venue info and parking tips, all-time head-to-head record against each opponent
 - Standings per sport (hockey OTL points, rugby bonus points, soccer 3/1/0, win % for the rest)
