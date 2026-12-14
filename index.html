@@ -601,8 +601,8 @@ body{padding-top:env(safe-area-inset-top)}
 .ring2 button{height:48px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--text);font-weight:700;font-size:15px;cursor:pointer}
 .ring2 button.on.maybe{border-color:var(--yellow);background:rgba(245,211,58,.12)}.ring2 button.on.out{border-color:var(--red);background:rgba(255,107,122,.12)}
 /* lineup on the field */
-.fpills{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:2px 0 10px}.fgrp{display:flex;flex-wrap:wrap;gap:6px}
-@media (max-width:600px){.fpills{display:grid;gap:8px}.fgrp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.fpill{min-width:0}}
+.fpills{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:2px 0 10px}.fsug{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}.fgrp{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:600px){.fpills{display:grid;gap:8px}.fsug{margin-left:0}.fgrp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.fpill{min-width:0}}
 .fpill{height:34px;min-width:64px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer}
 .fpill.on{background:var(--violet);border-color:var(--violet);color:#fff}
 .fsep{width:1px;height:22px;background:var(--line);margin:0 4px}.fname{font-weight:700;color:var(--muted)}
@@ -708,10 +708,103 @@ nav.tabs{z-index:30}
 .toast{z-index:120}
 .rbw{overflow-wrap:break-word}
 .rbw .rbm{font-weight:600;opacity:.7}
+/* ---- round 19: cards fit one screen (prefixed so they win over older card rules) ---- */
+.overlay .modal.recapm,.overlay .modal.pcm{overflow:hidden}
+.overlay .recapm > .note{margin:4px 0 8px}
+.overlay .recapm .rcaw .rca{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:14px 19px 15px;column-gap:8px;row-gap:1px;padding:7px 10px;align-items:center}
+.overlay .recapm .rcaw .rca .rce{grid-row:1/4;font-size:19px;line-height:22px;overflow:hidden}
+.overlay .recapm .rcaw .rcat{font-size:9.5px;letter-spacing:.06em;line-height:14px;white-space:nowrap}
+.overlay .recapm .rcaw .rcan{font-size:13.5px;line-height:19px;white-space:nowrap}
+.overlay .recapm .rcaw .rcad{font-size:11px;line-height:15px;white-space:nowrap}
+.overlay .recapm .rctr{height:24px}
+@media (max-width:1099px){
+  .overlay .recapm .rcaw .rca{grid-template-columns:15px minmax(0,1fr);column-gap:4px;padding:7px 6px}
+  .overlay .recapm .rcaw .rca .rce{grid-row:2;grid-column:1;font-size:12px;line-height:19px;text-align:center}
+  .overlay .recapm .rcaw .rcat{grid-row:1;grid-column:1/-1;letter-spacing:.04em}
+  .overlay .recapm .rcaw .rcan{grid-row:2;grid-column:2}
+  .overlay .recapm .rcaw .rcad{grid-row:3;grid-column:1/-1}
+}
+.modal.live2 .lvgk{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;height:48px;box-sizing:border-box;margin-top:10px;padding:0 8px 0 12px;border-radius:12px;background:var(--surface-2,rgba(255,255,255,.04));border:1px solid var(--line)}
+.modal.live2 .lvgkl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.modal.live2 .lvgkp{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.modal.live2 .lvgkp::-webkit-scrollbar{display:none}
+.modal.live2 .lvgkp button{flex:0 0 auto;height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:600 13px/30px inherit;white-space:nowrap;cursor:pointer}
+.modal.live2 .lvgkp button i{font-style:normal;color:var(--muted);margin-right:5px;font-variant-numeric:tabular-nums}
+.modal.live2 .lvgkp button.on{background:rgba(155,107,255,.22);border-color:rgba(155,107,255,.7)}
+.modal.live2 .lvgks{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.modal.live2 .lvgks b{display:inline-block;min-width:34px;text-align:right;color:var(--text,inherit);font-size:15px;margin-left:6px}
+.modal.live2 .lvgks b:first-child{margin-left:0}
+.modal.live2 .lvgkb{display:grid;grid-template-columns:44px 84px;gap:6px}
+.modal.live2 .lvgkb .btn{height:34px;padding:0;justify-content:center;width:100%}
+@media (max-width:600px){
+  .modal.live2 .lvgk{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:34px 36px;height:88px;padding:6px 8px;row-gap:4px}
+  .modal.live2 .lvgkl{display:none}
+  .modal.live2 .lvgkp{grid-row:1;grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--gn,2),minmax(0,1fr));overflow:visible}
+  .modal.live2 .lvgkp button{min-width:0;padding:0 6px;text-align:center}
+  .modal.live2 .lvgks{grid-row:2;grid-column:1;padding-left:4px}
+  .modal.live2 .lvgks b{min-width:0;margin-left:8px}
+  .modal.live2 .lvgkb{grid-row:2;grid-column:2}
+}
+.toprange{margin:0 0 14px}.toprange .divpills{margin:0}
+table.stats th:not(:first-child):not(.lnc) .arr{left:auto;right:100%;padding:0 2px 0 0}
+@media (max-width:600px){ .overlay .modal.live2 .lvev{height:52px} .overlay .modal.live2 .lvev>span{line-height:16px} .overlay .modal.live2 .lvlog{min-height:240px} }
+.faw{min-height:calc(37px + var(--fan,0) * 46px)}
+.overlay .cardcols{display:block}
+@media (min-width:760px){
+  .overlay .modal.recapm,.overlay .modal.pcm{max-width:820px!important;width:min(820px,calc(100vw - 48px))}
+  .overlay .cardcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:start;margin-top:12px}
+  .overlay .recapm .cardcols .rchero{margin:0 0 12px}
+  .overlay .recapm .cardcols .rcaw{margin-top:0}
+  .overlay .pcm .cardcols .pctiles{margin-top:0}
+  .overlay .pcm .cardcols .ccol:last-child>.pcsec:first-child{margin-top:0}
+}
+.overlay .pcm .pcg{grid-template-columns:52px minmax(0,1fr) 62px}
+.overlay .pcm .pcg>.meta:first-child{white-space:nowrap}
+@media (max-width:759px){
+  .overlay .recapm .rc{padding:14px}
+  .overlay .recapm .rchd .tbadge{width:38px;height:38px;font-size:14px}
+  .overlay .recapm .rct{font-size:20px}
+  .overlay .recapm .rcl{font-size:12px}
+  .overlay .recapm .rchero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:14px;text-align:left;margin:10px 0}
+  .overlay .recapm .rchero .rcrec{grid-row:1/3;font-size:42px;line-height:48px}
+  .overlay .recapm .rcsub{margin-top:0}
+  .overlay .recapm .rcform{justify-content:flex-start;margin-top:4px}
+  .overlay .recapm .rchero .rcrec{grid-row:1}
+  .overlay .recapm .rchero .rcform{grid-row:2;grid-column:1/-1;margin-top:2px}
+  .overlay .recapm .rcnums{margin-bottom:8px}
+  .overlay .recapm .rcnums div{padding:6px 4px}
+  .overlay .recapm .rcnums b{font-size:18px}
+  .overlay .recapm .rcnums span{font-size:10px}
+  .overlay .recapm .rcmvp{grid-template-columns:32px minmax(0,1fr);gap:8px;padding:8px 10px;margin-bottom:8px}
+  .overlay .recapm .rcmvp .rce{font-size:24px}
+  .overlay .recapm .rcmn{font-size:17px}
+  .overlay .recapm .rcaw{margin-bottom:8px;gap:6px}
+  .overlay .recapm .rctop{padding:8px 10px;margin-bottom:8px}
+  .overlay .pcm .pc{padding:14px}
+  .overlay .pcm .pctiles{margin:12px 0 8px}
+  .overlay .pcm .pcsec{margin-top:10px}
+}
+/* ---- round 19: every stats table shares the same name and position column widths ---- */
+table.stats{--namef:160px;--namel:190px;min-width:calc(var(--namef) + var(--namel) + var(--posw) + var(--nums))}
+table.stats col.cfirst{width:var(--namef)}
+table.stats col.clast{width:var(--namel)}
+table.stats col.cpos{width:var(--posw)}
+@media (min-width:601px) and (max-width:1099px){ table.stats{--namef:118px;--namel:138px} }
+@media (min-width:601px){ table.stats col.cnum,table.stats col.cwide{width:auto} }
+@media (max-width:600px){
+  table.stats{--namef:150px;--namel:0px}
+  table.stats th.lnc,table.stats td.lnc{padding:0;border-left:0;border-right:0}
+  table.stats th.lnc>span,table.stats td.lnc>span{display:none}
+  table.stats td.fn .nm2 .ell.fn{white-space:nowrap}
+  table.stats tr td{height:52px}
+}
 /* ---- round 18 ---- */
 .lvboard .lvside b{line-height:54px}
 .badges .badge .be{line-height:1.3;display:flex;align-items:center;justify-content:center}
-.modal.live2.has-sheet .lvact{margin-bottom:150px}
+.modal.live2{overflow-anchor:none}
+.modal.live2 .lvact{margin-bottom:150px}
+.modal.live2 .lvlog{min-height:160px}
+.modal.live2 .lvev{height:35px;box-sizing:border-box}
 .lvstrip.lvsheet{background:linear-gradient(rgba(155,107,255,.16),rgba(155,107,255,.16)),var(--surface)}
 .lvsheet{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(940px,calc(100% - 20px));z-index:6;margin:0;background:var(--surface);box-shadow:0 14px 40px rgba(0,0,0,.45);border:1px solid rgba(155,107,255,.55)}
 .lvsheet.in{animation:sheetup .18s ease-out}
@@ -828,8 +921,6 @@ nav.tabs{z-index:30}
 .rcft{text-align:center;font-size:11.5px;opacity:.55;margin-top:4px}
 @media (max-width:420px){
   .rc{padding:14px}
-  .rca{grid-template-rows:24px 28px 20px 32px;padding:8px}
-  .rca .rce{font-size:18px;line-height:24px;overflow:hidden}
   .rcat,.rcad{white-space:normal}
   .rcad{line-height:16px}
   .rctr{grid-template-columns:16px minmax(0,88px) minmax(0,1fr) 30px}
@@ -1495,10 +1586,10 @@ function statTable(t, rows, cfg, sortKey, showPos=true){
   const num=v=>{const x=parseFloat(v);return isNaN(x)?(key.d>0?1e9:-1):x;};
   const col=cols.find(c=>c[0]===key.k);
   rows=[...rows].sort((a,b)=>(num(col[1](a))-num(col[1](b)))*key.d || b.gp-a.gp || a.p.last.localeCompare(b.p.last));
-  return `<div class="scroll"><table class="stats ${showPos?'':'nopos'}" style="min-width:${(showPos?(({football:290,rugby:270})[t.sport]||266):172)+cols.reduce((a,c)=>a+(/[-\/]/.test(c[0])?76:52),0)}px">
-    <colgroup><col><col>${showPos?`<col class="cpos" style="width:${({football:124,rugby:104})[t.sport]||100}px">`:''}${cols.map(c=>`<col class="${/[-\/]/.test(c[0])?'cwide':'cnum'}">`).join('')}</colgroup>
-    <tr><th>First name</th><th>Last name</th>${showPos?'<th>Position</th>':''}${cols.map(c=>`<th><button class="sortb ${c[0]===key.k?'on':''}" data-act="statsort" data-t="${sortKey}" data-v="${esc(c[0])}">${esc(c[0])}<span class="arr">${c[0]===key.k?(key.d<0?'▾':'▴'):''}</span></button></th>`).join('')}</tr>
-    ${rows.map(r=>`<tr class="tlinkrow" data-act="pcard" data-v="${r.p.id}" title="Open ${esc(fullName(r.p))}’s card"><td class="fn">${esc(r.p.first)}</td><td>${esc(r.p.last)}</td>${showPos?`<td>${posChip(t,r.p)}</td>`:''}${cols.map(c=>`<td class="${c[0]===key.k?'pts':''}">${c[1](r)}</td>`).join('')}</tr>`).join('')}
+  return `<div class="scroll"><table class="stats ${showPos?'':'nopos'}" style="--posw:${showPos?(({football:124,rugby:104})[t.sport]||100):0}px;--nums:${cols.reduce((a,c)=>a+(/[-\/]/.test(c[0])?76:52),0)}px">
+    <colgroup><col class="cfirst"><col class="clast">${showPos?`<col class="cpos" style="width:${({football:124,rugby:104})[t.sport]||100}px">`:''}${cols.map(c=>`<col class="${/[-\/]/.test(c[0])?'cwide':'cnum'}">`).join('')}</colgroup>
+    <tr><th><span class="dsk">First name</span><span class="mob">Name</span></th><th class="lnc"><span>Last name</span></th>${showPos?'<th>Position</th>':''}${cols.map(c=>`<th><button class="sortb ${c[0]===key.k?'on':''}" data-act="statsort" data-t="${sortKey}" data-v="${esc(c[0])}">${esc(c[0])}<span class="arr">${c[0]===key.k?(key.d<0?'▾':'▴'):''}</span></button></th>`).join('')}</tr>
+    ${rows.map(r=>`<tr class="tlinkrow" data-act="pcard" data-v="${r.p.id}" title="Open ${esc(fullName(r.p))}’s card"><td class="fn"><span class="nm2"><span class="ell fn">${esc(r.p.first)}</span><b class="ln2 mob">${esc(r.p.last)}</b></span></td><td class="lnc"><span>${esc(r.p.last)}</span></td>${showPos?`<td>${posChip(t,r.p)}</td>`:''}${cols.map(c=>`<td class="${c[0]===key.k?'pts':''}">${c[1](r)}</td>`).join('')}</tr>`).join('')}
   </table></div>`;
 }
 function viewStats(t){
@@ -1508,12 +1599,12 @@ function viewStats(t){
   const bothNote=kp&&kp.both?' Pitchers bat too, so they appear in both tables.':'';
   const legend=(cfg,extra='')=>`<p class="note">${cfg.fields.map(f=>`${f[2]} = ${esc(f[1])}`).join(' · ')}${extra}</p>`;
   const tog=(t.past||[]).length?`<div class="divpills" role="tablist" aria-label="Stats range"><button role="tab" aria-selected="${!UI.career}" class="${!UI.career?'on':''}" data-act="career" data-v="0">${esc(t.season)}</button><button role="tab" aria-selected="${!!UI.career}" class="${UI.career?'on':''}" data-act="career" data-v="1">Career · ${(t.past||[]).length+1} seasons</button></div>`:'';
-  return `${UI.career?'':awardsCard(t)}<div class="card">${cardHd(`${kp?esc(st.skLabel)+' · ':''}${UI.career?'career':`${played} game${played===1?'':'s'} logged`}`, `<button class="btn small" data-act="exportstats">⬇ Export</button>`+(isCap()&&missing.length&&!UI.career?`<button class="btn small primary" data-act="gstats" data-v="${missing[0].id}">Add stats for ${fmtDate(missing[0].date)}</button>`:''))}${tog}
+  return `${tog?`<div class="toprange">${tog}</div>`:''}${UI.career?'':awardsCard(t)}<div class="card">${cardHd(`${kp?esc(st.skLabel)+' · ':''}${UI.career?'career':`${played} game${played===1?'':'s'} logged`}`, `<button class="btn small" data-act="exportstats">⬇ Export</button>`+(isCap()&&missing.length&&!UI.career?`<button class="btn small primary" data-act="gstats" data-v="${missing[0].id}">Add stats for ${fmtDate(missing[0].date)}</button>`:''))}
     ${t.players.length?statTable(t,skaters,st,'sk'):'<p class="meta">Add players on the Roster tab first.</p>'}
-    ${legend(st,`. Tap a column to sort.${bothNote}${isCap()?' Log stats from the Schedule tab after entering a score.':' Your captain logs stats after each game.'}`)}
+    ${legend(st,`. Tap a column to sort, or a name for that player’s card.${bothNote}${isCap()?' To add stats, open a game from the Schedule and tap Add stats.':' Your captain logs stats after each game.'}`)}
   </div>
   ${kp&&keepers.length?`<div class="card">${cardHd(esc(kp.label))}${statTable(t,keepers,kp,'gk',false)}
-    ${legend(kp, ({hockey:' · SV% = saves ÷ shots faced · GAA = goals against per game · SO = shutouts', soccer:' · CS = clean sheets · GA/G = goals against per game', baseball:' · ERA = earned runs per 9 innings · W-L goes to the pitcher with the most innings'})[t.sport])}</div>`:''}
+    ${legend(kp, ({hockey:' · SV% = saves ÷ shots faced · GAA = goals against per game · SO = shutouts · SA = shots against', soccer:' · CS = clean sheets · GA/G = goals against per game · SA = shots against', baseball:' · ERA = earned runs per 9 innings · W-L goes to the pitcher with the most innings'})[t.sport])}</div>`:''}
   ${UI.career?'':attendanceCard(t)}`;
 }
 
@@ -2092,8 +2183,8 @@ function viewLeague(t){
     ${disciplineCard(t)}
     <div class="card">${cardHd('🔁 Sub marketplace', `<select class="inp" data-act="fafilter" aria-label="Filter by position"><option value="">All positions</option>${sp.positions.map(([v,l])=>`<option value="${v}" ${f===v?'selected':''}>${l}</option>`).join('')}</select>`)}
       <p class="meta" style="margin:-4px 0 12px">Free agents and spare players around the league. When you’re short, ask one to sub in.</p>
-      ${fa.length?`<div class="ptable fa" role="table"><div class="prow hd" role="row"><span>${H('First name','First')}</span><span>${H('Last name','Last')}</span><span>${H('Position','Pos')}</span><span class="nightc">Free on</span><span class="r">${isCap()?'Ask':''}</span></div>
-        ${fa.map(x=>`<div class="prow" role="row" title="${esc(x.note)}"><span><span class="ell fn">${esc(x.first)}</span></span><span><span class="ell">${esc(x.last)}</span></span><span>${posChip(t,x)}</span><span class="nightc"><span class="ell meta">${esc(x.nights)}</span></span><span class="r">${isCap()?`<button class="btn small" data-act="faask" data-v="${x.id}">Ask</button>`:''}</span></div>`).join('')}</div>`:'<p class="meta">Nobody at that position right now.</p>'}
+      <div class="faw" style="--fan:${t.fa.length}">${fa.length?`<div class="ptable fa" role="table"><div class="prow hd" role="row"><span>${H('First name','First')}</span><span>${H('Last name','Last')}</span><span>${H('Position','Pos')}</span><span class="nightc">Free on</span><span class="r">${isCap()?'Ask':''}</span></div>
+        ${fa.map(x=>`<div class="prow" role="row" title="${esc(x.note)}"><span><span class="ell fn">${esc(x.first)}</span></span><span><span class="ell">${esc(x.last)}</span></span><span>${posChip(t,x)}</span><span class="nightc"><span class="ell meta">${esc(x.nights)}</span></span><span class="r">${isCap()?`<button class="btn small" data-act="faask" data-v="${x.id}">Ask</button>`:''}</span></div>`).join('')}</div>`:'<p class="meta">Nobody at that position right now.</p>'}</div>
       <details class="fajoin"><summary>List yourself as a free agent</summary>
         <form class="form" id="faForm" style="margin-top:10px"><input type="text" id="faFirst" placeholder="First name" required maxlength="30"><input type="text" id="faLast" placeholder="Last name" required maxlength="30">
           <select id="faPos" class="inp">${sp.positions.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select><input type="text" id="faNights" placeholder="Free nights (e.g. Tue, Thu)" maxlength="40"><button class="btn primary" type="submit">List me</button></form></details>
@@ -3506,8 +3597,8 @@ function fieldCard(t,g){
   if(t.sport==='hockey') pills=`<div class="fgrp">${[0,1,2].map(n=>pill('funit',n,'Line '+(n+1),UI.unit%3===n)).join('')}</div><div class="fgrp">${[0,1,2].map(n=>pill('fpair',n,'Pair '+(n+1),UI.pair%3===n)).join('')}</div>`;
   else if(f&&cap) pills=`<div class="fgrp">${[...Object.keys(f),'Custom'].map(k=>pill('fform',k,k,form===k)).join('')}</div>`;
   else if(f) pills=`<span class="fname">${esc(form)}</span>`;
-  return `<div class="card fieldcard">${cardHd(saved?'Lineup':'Lineup · suggested', cap?`<button class="btn small" data-act="fauto">Auto-fill</button>${UI.gsel?'':'<button class="btn small" data-act="lineup">List view</button>'}`:'')}
-    <div class="fpills">${pills}</div>
+  return `<div class="card fieldcard">${cardHd('Lineup', cap?`<button class="btn small" data-act="fauto">Auto-fill</button>${UI.gsel?'':'<button class="btn small" data-act="lineup">List view</button>'}`:'')}
+    <div class="fpills">${pills}<span class="fsug" style="visibility:${saved?'hidden':'visible'}">Suggested · not saved yet</span></div>
     ${custom&&cap?`<p class="fhint">Custom: drag players anywhere on the ${shape==='rink'?'ice':shape==='court'?'court':'field'}, tap a spot to change who plays it. ${customRoom(t,lu)}</p>`:''}
     <div class="field ${shape}${fixed?' fixed':''}" data-gid="${g.id}">
       <svg class="fh" viewBox="0 0 560 220" preserveAspectRatio="none" aria-hidden="true">${SURF[shape]}</svg>
@@ -4146,9 +4237,9 @@ function openPlayerCard(t,pid){ const p=pById(t,pid); if(!p) return;
         <div><div class="pcf">${esc(p.first)}${capTag(t,p)}</div><div class="pcl">${esc(p.last||p.first)}</div><div class="pcp">${esc(posName(t,p.pos))}${p.sub?' · Sub':''} · ${esc(t.name)}</div></div></div>
       ${tiles.length?`<div class="pctiles">${tiles.map(([k,v])=>`<div><b>${esc(String(v))}</b><span>${esc(k)}</span></div>`).join('')}</div>`:'<p class="meta">No stats logged yet this season.</p>'}
       <div class="pcline">${att!=null&&!tiles.some(x=>x[0]==='Attend')?`<span>📅 Played ${n} of ${logged.length} games (${att}%)</span>`:''}${cr&&cr.gp?`<span>🗂️ Career: ${cr.gp} games${cfg.fields[0]?` · ${cr[cfg.fields[0][0]]} ${esc(cfg.fields[0][2])}`:''}</span>`:''}</div>
-      ${won.length?`<div class="pcsec"><div class="pcsh">Awards this season</div><div class="pcaw">${won.map(b=>`<span class="pcchip">${b[0]} ${esc(b[1])}</span>`).join('')}</div></div>`:''}
-      ${mine.length?`<div class="pcsec"><div class="pcsh">Milestones</div>${mine.slice(-4).reverse().map(x=>`<div class="msrow"><span class="mse">${x.e}</span><span>${esc(x.txt)} <span class="meta">· vs ${esc(oppOf(t,x.g))}</span></span></div>`).join('')}</div>`:''}
-      ${recent.length?`<div class="pcsec"><div class="pcsh">Recent games</div>${recent.map(g=>{ const l=t.stats[g.id][pid]||t.stats[g.id]['k:'+pid]; return `<div class="pcg"><span class="meta">${esc(fmtDate(g.date))}</span><span class="pcgo">${g.home===t.name?'vs':'@'} ${esc(oppOf(t,g))}</span>${res(g)}<span class="pcgl">${esc(isK&&!kp.both?`${l.sv||0} SV · ${l[kp.against]||0} ${kp.against.toUpperCase()}`:playerLine(t,l))}</span></div>`; }).join('')}</div>`:''}
+      ${won.length?`<div class="pcsec aw"><div class="pcsh">Awards this season</div><div class="pcaw">${won.map(b=>`<span class="pcchip">${b[0]} ${esc(b[1])}</span>`).join('')}</div></div>`:''}
+      ${mine.length?`<div class="pcsec ms"><div class="pcsh">Milestones</div>${mine.slice(-4).reverse().map(x=>`<div class="msrow"><span class="mse">${x.e}</span><span>${esc(x.txt)} <span class="meta">· vs ${esc(oppOf(t,x.g))}</span></span></div>`).join('')}</div>`:''}
+      ${recent.length?`<div class="pcsec rg"><div class="pcsh">Recent games</div>${recent.map(g=>{ const l=t.stats[g.id][pid]||t.stats[g.id]['k:'+pid]; return `<div class="pcg"><span class="meta">${esc(parseISO(g.date).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span><span class="pcgo">${g.home===t.name?'vs':'@'} ${esc(oppOf(t,g))}</span>${res(g)}<span class="pcgl">${esc(isK&&!kp.both?`${l.sv||0} SV · ${l[kp.against]||0} ${kp.against.toUpperCase()}`:playerLine(t,l))}</span></div>`; }).join('')}</div>`:''}
     </div>
     <div class="actions" style="justify-content:flex-end"><button class="btn" data-act="close">Close</button></div></div></div>`; }
 
@@ -4260,6 +4351,125 @@ addCloudTeam=async function(id,focus){ if(navigator.onLine&&obHas(id)&&!_obBusy)
 /* the floating assist panel never hides the last tiles: add scroll room under them (nothing above moves) */
 const _renderLive18b=renderLive;
 renderLive=function(){ _renderLive18b(); const m=document.querySelector('.modal.live2'); if(m) m.classList.toggle('has-sheet',!!m.querySelector('.lvsheet')); };
+/* round 19: live screen never moves. Remember the scroll position before anything is redrawn and put it back
+   after every change (period row, floating panel), with a fixed amount of room below so nothing can clamp it */
+const _renderLive19=renderLive;
+renderLive=function(){ const old=document.querySelector('.modal.live2'), keep=old?old.scrollTop:null;
+  _renderLive19(); const m=document.querySelector('.modal.live2'); if(m&&keep!=null&&m.scrollTop!==keep) m.scrollTop=keep; };
+
+/* round 19: player and recap cards fit one screen, no scrolling. Wide screens get two columns;
+   if a small phone still runs out of room, the least important extras go first */
+const FIT={
+  recap:[['.recapm > .note',0],['.rcft',0],['.rctop .rctr',1,1],['.rctop',0],['.rcaw .rca',2,2],['.rcaw',0],['.rcform',0]],
+  player:[['.pcsec.rg .pcg',1,1],['.pcsec.rg',0],['.pcsec.ms .msrow',1,1],['.pcsec.ms',0],['.pcline',0],['.pcsec.aw',0]]
+};
+function fitCard(kind){ const m=document.querySelector('.overlay .modal'); if(!m) return;
+  const over=()=>m.scrollHeight>m.clientHeight+4;
+  for(const [sel,min,step] of FIT[kind]){ if(!over()) return;
+    if(step){ let items=[...m.querySelectorAll(sel)]; while(over()&&items.length>min){ for(let k=0;k<step&&items.length>min;k++) items.pop().remove(); } }
+    else m.querySelectorAll(sel).forEach(e=>e.remove()); } }
+/* two real columns (left: record, numbers, MVP / right: awards, top performers); they stack in this order on phones */
+function cardCols(root,left,right){ if(!root) return; const L=document.createElement('div'), R=document.createElement('div'), W=document.createElement('div');
+  W.className='cardcols'; L.className='ccol'; R.className='ccol';
+  const first=root.querySelector(left[0])||root.querySelector(right[0]); if(!first) return; root.insertBefore(W,first);
+  left.forEach(sel=>root.querySelectorAll(':scope > '+sel).forEach(e=>L.appendChild(e))); right.forEach(sel=>root.querySelectorAll(':scope > '+sel).forEach(e=>R.appendChild(e)));
+  W.appendChild(L); W.appendChild(R); }
+const _openRecap19=openRecap; openRecap=function(t){ _openRecap19(t); cardCols(document.querySelector('.recapm .rc'),['.rchero','.rcnums','.rcmvp'],['.rcaw','.rctop']); fitCard('recap'); };
+const _openPlayerCard19=openPlayerCard; openPlayerCard=function(t,pid){ UI._pcOpen=pid; _openPlayerCard19(t,pid); cardCols(document.querySelector('.pcm .pc'),['.pctiles','.pcline','p'],['.pcsec']); fitCard('player'); };
+addEventListener('resize',()=>{ clearTimeout(UI._fitCardT); UI._fitCardT=setTimeout(()=>{ const t=S.teams[S.current]; if(!t) return;
+  if(document.querySelector('.modal.recapm')) openRecap(t); else if(document.querySelector('.modal.pcm')&&UI._pcOpen) openPlayerCard(t,UI._pcOpen); },150); });
+
+/* ================= round 19: goalie / keeper tracking in live scoring =================
+   Hockey and soccer: pick who's in net, tap "Save" on every stop. Their goals count
+   against whoever was in net at the time. On Finish, each goalie who played gets
+   their own saves and goals against, so SV%, GAA, shots against and shutouts are real. */
+const GKSPORT=s=>s==='hockey'||s==='soccer';
+['hockey','soccer'].forEach(s=>{ const kp=SPORTS[s].stats.keeper; if(!kp.calc.some(c=>c[0]==='SA')) kp.calc.push(['SA',r=>(r.sv||0)+(r.ga||0)]); });
+function gkPool(t,g){ const kp=SPORTS[t.sport].stats.keeper, a=availFor(t,g), ks=t.players.filter(p=>p.pos===kp.pos);
+  const ins=ks.filter(p=>a[p.id]==='in'); let out=sortPlayers(t,ins.length?ins:ks); const L=t.live, cur=L&&L.gk&&pById(t,L.gk);
+  if(cur&&!out.includes(cur)) out=[cur,...out]; else if(cur&&out.indexOf(cur)>2) out=[cur,...out.filter(p=>p!==cur)]; return out; }
+function gkNow(t,g){ const L=t.live, pool=gkPool(t,g); if(L.gk&&pById(t,L.gk)) return L.gk; const k=pool.find(p=>!p.sub)||pool[0]; return k?k.id:null; }
+function gkLine(t,id){ const L=t.live; let sv=0,ga=0; const cfg=LIVE[t.sport];
+  L.ev.forEach(e=>{ if(e.side==='sv'&&e.gk===id) sv++; else if(e.side==='them'&&e.gk===id){ const b=cfg.them[e.b]; if(b&&b.pts) ga+=b.pts; } }); return {sv,ga}; }
+const _liveScore19=liveScore;
+liveScore=function(t){ const L=t.live; if(!L||!L.ev.some(e=>e.side==='sv')) return _liveScore19(t);
+  const all=L.ev; L.ev=all.filter(e=>e.side!=='sv'); try{ return _liveScore19(t); } finally{ L.ev=all; } };
+const _renderLive19g=renderLive;
+renderLive=function(){ const t=team(), L=t&&t.live;
+  if(!L||!GKSPORT(t.sport)) return _renderLive19g();
+  const om=document.querySelector('.modal.live2'), keepTop=om?om.scrollTop:null;
+  const all=L.ev; L.ev=all.filter(e=>e.side!=='sv');
+  try{ _renderLive19g(); } finally{ L.ev=all; }
+  const g=findGame(t,L.gid), kp=SPORTS[t.sport].stats.keeper, pool=gkPool(t,g), cur=gkNow(t,g), me=cur&&gkLine(t,cur), sa=me?me.sv+me.ga:0;
+  const icon=t.sport==='hockey'?'🥅':'🧤';
+  const bar=`<div class="lvgk" role="group" aria-label="${t.sport==='hockey'?'Goalie':'Keeper'} tracking">
+    <span class="lvgkl">${icon} In net</span>
+    <div class="lvgkp" style="--gn:${Math.max(1,Math.min(pool.length,3))}">${pool.length?pool.slice(0,3).map(p=>`<button class="${p.id===cur?'on':''}" data-act="lvgk" data-v="${p.id}" aria-pressed="${p.id===cur}">${p.num!=null?`<i>${p.num}</i>`:''}${esc(shortName(p))}</button>`).join(''):`<span class="meta">No ${t.sport==='hockey'?'goalie':'keeper'} on the roster</span>`}</div>
+    <span class="lvgks"><b>${me?me.sv:0}</b> SV <b>${me?me.ga:0}</b> GA <b>${sa?(me.sv/sa).toFixed(3).replace(/^0/,''):'–'}</b> SV%</span>
+    <span class="lvgkb"><button class="btn small" data-act="lvsvm" ${me&&me.sv?'':'disabled'} aria-label="Take back a save">−1</button><button class="btn small primary" data-act="lvsv" ${cur?'':'disabled'}>+ Save</button></span></div>`;
+  const top=document.querySelector('.modal.live2 .lvtop'), board=top&&top.querySelector('.lvboard');
+  if(board) board.insertAdjacentHTML('afterend',bar);
+  const nm=document.querySelector('.modal.live2'); if(nm&&keepTop!=null&&nm.scrollTop!==keepTop) nm.scrollTop=keepTop;
+};
+const _finishLive19g=finishLive;
+finishLive=function(t,ot){ const L=t.live; if(!L||!GKSPORT(t.sport)) return _finishLive19g(t,ot);
+  const g=findGame(t,L.gid), kp=SPORTS[t.sport].stats.keeper, tracked=L.ev.some(e=>e.side==='sv'||(e.side==='them'&&e.gk));
+  const cur=gkNow(t,g), ids=new Set(L.ev.filter(e=>e.gk).map(e=>e.gk)); if(cur&&(tracked||L.gk)) ids.add(cur);
+  const lines=[...ids].filter(id=>pById(t,id)).map(id=>[id,gkLine(t,id)]);
+  const all=L.ev, gid=L.gid; L.ev=all.filter(e=>e.side!=='sv');
+  const r=_finishLive19g(t,ot);
+  if(r!=='ok'){ if(t.live) t.live.ev=all; return r; }
+  const line=t.stats[gid];
+  if(lines.length){ Object.keys(line).forEach(k=>{ const p=pById(t,k); if(p&&p.pos===kp.pos) delete line[k]; });
+    /* goals they scored before anyone was picked go to the first goalie */
+    const loose=all.filter(e=>e.side==='them'&&!e.gk).reduce((s,e)=>s+((LIVE[t.sport].them[e.b]||{}).pts||0),0);
+    lines.forEach(([id,o],i)=>{ line[id]={sv:o.sv, ga:o.ga+(i===0?loose:0)}; }); }
+  return r; };
+const _extraAct2gk=extraAct2;
+extraAct2=function(act,v,el,t,e){
+  switch(act){
+    case 'lvundo': { const L=t.live; if(!L||!GKSPORT(t.sport)) break; /* undo skips saves: those have their own −1 */
+      for(let i=L.ev.length-1;i>=0;i--) if(L.ev[i].side!=='sv'){ const x=L.ev.splice(i,1)[0]; if(UI.lvStrip&&UI.lvStrip.id===x.id) UI.lvStrip=null; break; } save(); renderLive(); return false; }
+    case 'lvgk': if(!t.live) return false; t.live.gk=v; save(); renderLive(); return false;
+    case 'lvsv': { if(!t.live) return false; const g=findGame(t,t.live.gid), gk=gkNow(t,g); if(!gk) return false; const L=t.live;
+      L.ev.push({id:uid(), side:'sv', gk, p:L.per||0, c:clkUsed(L)?clkSec(L):null}); save(); renderLive(); return false; }
+    case 'lvsvm': { if(!t.live) return false; const g=findGame(t,t.live.gid), gk=gkNow(t,g), L=t.live;
+      for(let i=L.ev.length-1;i>=0;i--) if(L.ev[i].side==='sv'&&L.ev[i].gk===gk){ L.ev.splice(i,1); break; } save(); renderLive(); return false; }
+    case 'lvthem': { const r=_extraAct2gk(act,v,el,t,e); const L=t.live; if(L&&GKSPORT(t.sport)){ const ev=L.ev[L.ev.length-1]; if(ev&&ev.side==='them'&&!ev.gk){ ev.gk=gkNow(t,findGame(t,L.gid)); save(); renderLive(); } } return r; }
+  }
+  return _extraAct2gk(act,v,el,t,e);
+};
+
+/* ================= round 19: what you tap stays under your finger =================
+   After any tap that redraws the page, the page scrolls by however far the tapped
+   button moved, so content changing above it never makes the screen jump. */
+(function(){
+  let pend=null;
+  const sig=x=>[...x.attributes].filter(a=>a.name.startsWith('data-')).map(a=>a.name+'='+a.value).sort().join('&');
+  const grab=e=>{ const b=e.target.closest&&e.target.closest('#app [data-act]'); if(!b||b.closest('nav.tabs')||b.dataset.act==='tab'){ pend=null; return; }
+    if(e.type==='click'&&b.matches('select')) return;   /* a select is anchored when its value changes */
+    const k=sig(b), same=[...document.querySelectorAll('#app [data-act]')].filter(x=>sig(x)===k);
+    pend={el:b, k, j:same.indexOf(b), n:same.length, top:b.getBoundingClientRect().top, sy:scrollY, at:Date.now()};
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ fix(); pend=null; })); };
+  document.addEventListener('click',grab,true); document.addEventListener('change',grab,true);
+  function fix(){ if(!pend||Date.now()-pend.at>1500||document.querySelector('.overlay')) return;
+    if(Math.abs(scrollY-pend.sy)>2) return;   /* the action scrolled on purpose */
+    let el=pend.el.isConnected&&pend.el.offsetParent?pend.el:null;
+    if(!el){ const same=[...document.querySelectorAll('#app [data-act]')].filter(x=>sig(x)===pend.k); if(same.length===pend.n) el=same[pend.j]; }
+    if(!el||!el.offsetParent) return; const dy=el.getBoundingClientRect().top-pend.top; if(Math.abs(dy)>1) window.scrollBy(0,dy); }
+  const _render19a=render; render=function(){ const r=_render19a.apply(this,arguments); fix(); return r; };
+})();
+
+/* ================= round 19: season / career switches sit above the cards =================
+   so switching never moves the switch itself (the cards below change size, it doesn't). */
+(function(){
+  const _sp=seasonPills; let top=false;
+  seasonPills=function(t){ return top?_sp(t):''; };
+  const _vs=viewSchedule;
+  viewSchedule=function(t){ const h=_vs.apply(this,arguments); if(S.tab!=='schedule'&&S.tab!==undefined&&h.indexOf('data-act="seasonview"')>=0) return h;
+    top=true; const p=_sp(t); top=false; if(!p) return h; const i=h.indexOf('<div class="card'); if(i<0) return h;
+    return h.slice(0,i)+`<div class="toprange">${p}</div>`+h.slice(i); };
+})();
 
 /* ---------- load state (after every helper exists) ---------- */
 try{ S=JSON.parse(localStorage.getItem(KEY)); }catch(e){ S=null; }

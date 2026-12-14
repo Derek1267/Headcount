@@ -37,12 +37,14 @@ Use **Reset demo** at the bottom of the page to start fresh.
 - One-tap In / Maybe / Out, and a live headcount that warns when you're short or missing a specialist (no goalie, no front row, no catcher…)
 - Coloured tally of who's in, maybe, out and hasn't replied
 - **Live scoring:** every player who's in gets a tile with one-tap buttons (+2 / +3 / +1, Goal, Try, TD, Run…). Assists are one optional tap on a strip that pops up after a score, the other team's points sit under their score, and Undo is always one tap away. The final score and stats fill themselves in
-- A season recap card worth sharing: big record, last five, season MVP, award tiles and top performers
+- A season recap card worth sharing: big record, last five, season MVP, award tiles and top performers, all on one screen with no scrolling
 - Live scoring keeps periods (1st/2nd/3rd, halves, quarters, innings) and an optional game clock; the play-by-play is saved with the game
+- Goalie and keeper tracking (hockey, soccer): pick who's in net, tap + Save on every stop, and their goals count against whoever was in net. Saves, goals against, SV%, shots against and shutouts fill in per goalie
 - Works with no signal: live scoring and any changes save on the phone and send themselves when you're back online
 - Milestone moments (first goal, 10th game, hat tricks, shutouts…) pop up after a game and show on the game page
 - Play of the season goes to a team vote (one vote each, with a short note); the captain can still override
-- Tap any name for a player card: season stats, attendance, awards, milestones and recent games
+- Tap any name for a player card: season stats, attendance, awards, milestones and recent games, all on one screen
+- Nothing jumps: the button you tap stays under your finger, and every stats table shares the same column widths
 - Example text in every box fits your sport
 - Lineups drawn on the real playing surface (rink, pitch, court, field or diamond). Pick a formation (soccer 4-4-2, 4-3-3, 3-5-2, 4-2-3-1, 5-3-2; rugby 15s/10s/7s; and more), or go Custom for exhibitions: drag players anywhere and add or rename spots. Hockey shows each line and D pair on the ice. Baseball keeps its batting order
 - One big "I'm in" button on phones, with a ring that fills as the team says yes
