@@ -708,6 +708,64 @@ nav.tabs{z-index:30}
 .toast{z-index:120}
 .rbw{overflow-wrap:break-word}
 .rbw .rbm{font-weight:600;opacity:.7}
+/* ---- round 18 ---- */
+.lvboard .lvside b{line-height:54px}
+.badges .badge .be{line-height:1.3;display:flex;align-items:center;justify-content:center}
+.modal.live2.has-sheet .lvact{margin-bottom:150px}
+.lvstrip.lvsheet{background:linear-gradient(rgba(155,107,255,.16),rgba(155,107,255,.16)),var(--surface)}
+.lvsheet{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(940px,calc(100% - 20px));z-index:6;margin:0;background:var(--surface);box-shadow:0 14px 40px rgba(0,0,0,.45);border:1px solid rgba(155,107,255,.55)}
+.lvsheet.in{animation:sheetup .18s ease-out}
+@keyframes sheetup{from{transform:translate(-50%,24px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.lvsheet.in{animation:none}}
+.lvper{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:nowrap}
+.lvper .lvm{min-width:34px;height:32px;padding:0 8px}
+.lvpn{min-width:84px;text-align:center;font-weight:800;font-size:13px;white-space:nowrap}
+.lvclk{font:800 18px/1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums;min-width:52px;text-align:right;margin-left:auto;color:var(--muted)}
+.lvclk.run{color:var(--text)}
+.lvcb{min-width:96px!important}
+.lvoff{font-size:11.5px;font-weight:700;color:var(--yellow);white-space:nowrap}
+.lvpt{display:inline-block;min-width:64px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mslist{display:flex;flex-direction:column;gap:2px;margin:8px 0}
+.msrow{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;min-height:34px;font-size:14px}
+.mse{font-size:18px;text-align:center}
+.pbp{display:flex;flex-direction:column}
+.pbph{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px}
+.pbpr{display:grid;grid-template-columns:44px minmax(0,1fr) 52px;gap:8px;align-items:center;min-height:32px;border-top:1px solid var(--line);font-size:13.5px}
+.pbpt{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+.pbps{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.pbpr.them .pbpx{color:var(--muted)}
+.pvlist{display:flex;flex-direction:column;margin:4px 0 12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pvrow{display:grid;grid-template-columns:auto minmax(0,1fr) 28px;gap:10px;align-items:center;min-height:40px;padding:0 12px;border-top:1px solid var(--line)}
+.pvrow:first-child{border-top:0}
+.pvrow .meta{overflow-wrap:break-word;font-size:12px}
+.pvn{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.tlinkrow{cursor:pointer}
+.tlinkrow:hover td{background:var(--surface2)}
+.nmcell{cursor:pointer}
+.link-plain{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.link-plain:hover{color:var(--violet)}
+.pc{border-radius:20px;padding:18px;margin-bottom:12px;background:radial-gradient(120% 70% at 0% 0%,rgba(155,107,255,.28),transparent 60%),linear-gradient(165deg,#2c1b57,#140e26 70%);border:1px solid #4a3b7d;color:#f3effb}
+.pc .meta{color:inherit;opacity:.7}
+.pchd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.pcnum{width:64px;height:64px;border-radius:16px;background:var(--tc);display:flex;align-items:center;justify-content:center;font:800 26px "Bricolage Grotesque",sans-serif;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.pcf{font-size:14px;opacity:.8}
+.pcl{font:800 26px/1.1 "Bricolage Grotesque",sans-serif;overflow-wrap:break-word}
+.pcp{font-size:12.5px;opacity:.7;margin-top:2px}
+.pctiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 10px}
+.pctiles div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 4px;text-align:center}
+.pctiles b{display:block;font:800 22px/1.1 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.pctiles span{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.pcline{display:flex;flex-direction:column;gap:4px;font-size:13px;opacity:.9}
+.pcsec{margin-top:14px}
+.pcsh{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f5b400;margin-bottom:6px}
+.pcaw{display:flex;flex-wrap:wrap;gap:6px}
+.pcchip{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);white-space:nowrap}
+.pcg{display:grid;grid-template-columns:62px minmax(0,1fr) 62px;grid-template-rows:auto auto;column-gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,.08);font-size:13px;align-items:center}
+.pcg .pcgo{font-weight:700;overflow-wrap:break-word}
+.pcg .pcgl{grid-column:2/4;font-size:12px;opacity:.75}
+.pcres{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcres.W{color:#3ddc97}.pcres.L,.pcres.OTL{color:#ff7a8f}
+.sync.offline{color:var(--yellow)}
 /* ---- round 17: phone tables show one Name column (first over last), nothing cut off ---- */
 .mob{display:none}
 .nm2{display:flex;flex-direction:column;min-width:0}
@@ -1440,7 +1498,7 @@ function statTable(t, rows, cfg, sortKey, showPos=true){
   return `<div class="scroll"><table class="stats ${showPos?'':'nopos'}" style="min-width:${(showPos?(({football:290,rugby:270})[t.sport]||266):172)+cols.reduce((a,c)=>a+(/[-\/]/.test(c[0])?76:52),0)}px">
     <colgroup><col><col>${showPos?`<col class="cpos" style="width:${({football:124,rugby:104})[t.sport]||100}px">`:''}${cols.map(c=>`<col class="${/[-\/]/.test(c[0])?'cwide':'cnum'}">`).join('')}</colgroup>
     <tr><th>First name</th><th>Last name</th>${showPos?'<th>Position</th>':''}${cols.map(c=>`<th><button class="sortb ${c[0]===key.k?'on':''}" data-act="statsort" data-t="${sortKey}" data-v="${esc(c[0])}">${esc(c[0])}<span class="arr">${c[0]===key.k?(key.d<0?'▾':'▴'):''}</span></button></th>`).join('')}</tr>
-    ${rows.map(r=>`<tr><td class="fn">${esc(r.p.first)}</td><td>${esc(r.p.last)}</td>${showPos?`<td>${posChip(t,r.p)}</td>`:''}${cols.map(c=>`<td class="${c[0]===key.k?'pts':''}">${c[1](r)}</td>`).join('')}</tr>`).join('')}
+    ${rows.map(r=>`<tr class="tlinkrow" data-act="pcard" data-v="${r.p.id}" title="Open ${esc(fullName(r.p))}’s card"><td class="fn">${esc(r.p.first)}</td><td>${esc(r.p.last)}</td>${showPos?`<td>${posChip(t,r.p)}</td>`:''}${cols.map(c=>`<td class="${c[0]===key.k?'pts':''}">${c[1](r)}</td>`).join('')}</tr>`).join('')}
   </table></div>`;
 }
 function viewStats(t){
@@ -1466,7 +1524,7 @@ function viewRoster(t){
       <div class="prow hd" role="row"><span class="numc">#</span><span><span class="dsk">${H('First name','First')}</span><span class="mob">Name</span></span><span>${H('Last name','Last')}</span><span>${H('Position','Pos')}</span><span class="wx n">GP</span><span class="wx n">Att</span><span class="typec">Type</span>${cap?'<span class="r">Edit</span>':''}</div>
       ${sortPlayers(t,rosterOnly(t)).map(p=>`<div class="prow" role="row">
         <span class="numc">${p.num!=null?`<span class="jn">${p.num}</span>`:'<span class="meta">–</span>'}</span>
-        <span>${avatar(t,p,22)}<span class="nm2"><span class="ell fn">${esc(p.first)}${capTag(t,p)}${t.claims[p.id]?'<span class="lockic" title="Linked to a phone" aria-label="Linked to a phone">🔒</span>':''}</span><b class="ln2 mob">${esc(p.last)}${subM(p)}</b></span></span><span><span class="ell">${esc(p.last)}</span>${subM(p)}</span><span>${posChip(t,p)}${handTag(t,p)}</span>${rosterExtra(t,p)}
+        <span class="nmcell" data-act="pcard" data-v="${p.id}">${avatar(t,p,22)}<span class="nm2"><span class="ell fn">${esc(p.first)}${capTag(t,p)}${t.claims[p.id]?'<span class="lockic" title="Linked to a phone" aria-label="Linked to a phone">🔒</span>':''}</span><b class="ln2 mob">${esc(p.last)}${subM(p)}</b></span></span><span><span class="ell">${esc(p.last)}</span>${subM(p)}</span><span>${posChip(t,p)}${handTag(t,p)}</span>${rosterExtra(t,p)}
         <span class="typec">${p.sub?'<span class="subtag">SUB</span>':'<span class="regtag">Regular</span>'}</span>
         ${cap?`<span class="r ract"><button class="btn small" data-act="pedit" data-v="${p.id}" aria-label="Edit ${esc(p.first)} ${esc(p.last)}">Edit</button><button class="btn small danger x" data-act="remove" data-v="${p.id}" aria-label="Remove ${esc(p.first)} ${esc(p.last)}">✕</button></span>`:''}
       </div>`).join('')}</div>`:'<p class="meta">No players yet.</p>'}
@@ -2219,7 +2277,7 @@ function openStatus(t,id){
     <fieldset class="radios"><legend class="sr">What happened?</legend>
       <label><input type="radio" name="gst" value="cancel" ${mode==='cancel'?'checked':''}> Cancel it (doesn’t count in the standings)</label>
       <label><input type="radio" name="gst" value="move" ${mode==='move'?'checked':''}> Postpone it</label></fieldset>
-    <label class="fld"><span>Reason</span><select class="inp" id="gReason">${['Weather','Field or rink closed','Not enough players','Other'].map(x=>`<option ${g.cancelReason===x?'selected':''}>${x}</option>`).join('')}</select></label>
+    <label class="fld"><span>Reason</span><select class="inp" id="gReason">${cancelReasons(t).map(x=>`<option ${g.cancelReason===x?'selected':''}>${x}</option>`).join('')}</select></label>
     <label class="fld"><span>New date (postponed only, leave blank for TBD)</span><input class="inp" type="date" id="gNew" value="${g.moved?g.date:''}"></label>
     <div class="err" id="err"></div>
     <div class="actions" style="justify-content:space-between">${g.cancelled||g.tbd||g.moved?`<button class="btn" data-act="gstclear" data-v="${g.id}">Back to normal</button>`:'<span></span>'}
@@ -3516,7 +3574,7 @@ function sideLeaders(t){
   const val=r=>calc?calc[1](r):r[sp.fields[0][0]];
   const top=seasonStats(t).sk.filter(r=>r.gp).sort((a,b)=>val(b)-val(a)).slice(0,5);
   if(!top.length) return '';
-  return `<div class="card sidecard">${cardHd('Leaders · '+esc(key), '<button class="link" data-act="tab" data-v="stats">All stats</button>')}<div class="lead">${top.map(r=>`<span class="ln">${esc(fullName(r.p))}</span><span class="lv">${val(r)}</span>`).join('')}</div></div>`;
+  return `<div class="card sidecard">${cardHd('Leaders · '+esc(key), '<button class="link" data-act="tab" data-v="stats">All stats</button>')}<div class="lead">${top.map(r=>`<button class="ln link-plain" data-act="pcard" data-v="${r.p.id}">${esc(fullName(r.p))}</button><span class="lv">${val(r)}</span>`).join('')}</div></div>`;
 }
 const _viewNextW=viewNext;
 viewNext=function(t){
@@ -3659,7 +3717,9 @@ function gamePage(t,g){
     </div>
     ${lu}
     ${t.players.length&&!g.cancelled?`<div class="card">${cardHd(done?`Played · ${inn.length}`:`In · ${inn.length}${may.length?` · Maybe · ${may.length}`:''}`)}<div class="fbench">${inn.length||may.length?chips(inn,'in')+chips(may,'maybe'):`<span class="meta">${done?'Nobody marked themselves in for this one.':'Nobody has replied yet.'}</span>`}</div></div>`:''}
-    ${gameStatsCard(t,g)}`;
+    ${gameStatsCard(t,g)}
+    ${(()=>{ const ms=g.final?(allMilestones(t)[g.id]||[]):[]; return ms.length?`<div class="card">${cardHd('🎉 Milestones this game')}<div class="mslist">${milestonesHtml(t,ms)}</div></div>`:''; })()}
+    ${pbpCard(t,g)}`;
 }
 function openGManage(t,g){
   modalRoot().innerHTML=`<div class="overlay" data-act="close"><div class="modal" role="dialog" aria-modal="true" style="max-width:420px">
@@ -3967,6 +4027,239 @@ openRecap=function(t){
     <textarea id="recapText" hidden>${esc(text)}</textarea>
     <div class="actions" style="justify-content:flex-end"><button class="btn" data-act="close">Close</button><button class="btn primary" data-act="copytext" data-v="recapText">Copy text</button></div></div></div>`;
 };
+
+/* ================= round 18 ================= */
+/* ---------- example text that fits the sport ---------- */
+const PLAYEX={hockey:'e.g. Top-shelf snipe in OT',soccer:'e.g. Bicycle kick vs Cold Ones',rugby:'e.g. Length-of-the-field try',basketball:'e.g. Buzzer-beater from half',football:'e.g. One-handed grab in the end zone',baseball:'e.g. Diving catch in the gap'};
+const PH={
+  ppNote:PLAYEX, pvNote:PLAYEX,
+  tpText:{hockey:'Hey, we’re short a goalie Thursday. Got anyone?',soccer:'Hey, we’re short a keeper Sunday. Got anyone?',rugby:'Hey, we’re short a front-rower Saturday. Got anyone?',basketball:'Hey, we need a big Thursday. Got anyone?',football:'Hey, we need a QB Thursday. Got anyone?',baseball:'Hey, we’re short a catcher Thursday. Got anyone?'},
+  vNote:{hockey:'e.g. Park out back, rink 2 is downstairs',soccer:'e.g. Pitch 3 is past the clubhouse',rugby:'e.g. Changing rooms are under the stand',basketball:'e.g. Court B is upstairs, bring indoor shoes',football:'e.g. Field 4 is by the parking lot',baseball:'e.g. Diamond 2 is behind the concession'},
+  annIn:{hockey:'e.g. Rink 2 is closed Thursday, all games on rink 1',soccer:'e.g. Pitches are waterlogged, Sunday games moved',rugby:'e.g. Socials after the game at the clubhouse',basketball:'e.g. Gym B is booked, all games in gym A',football:'e.g. Bring both jerseys, flags provided',baseball:'e.g. Rain-out policy: we call it by 5 PM'},
+  prAbout:{hockey:'e.g. Here for the beers and the odd goal',soccer:'e.g. Sunday league legends',rugby:'e.g. Social side, all welcome',basketball:'e.g. Pickup crew turned league team',football:'e.g. Flags, friends and wings',baseball:'e.g. Beer league sluggers'},
+  chirpIn:{hockey:'Running late? Chirp the other team?',soccer:'Running late? Banter for the other team?',rugby:'Running late? Sledge the other team?',basketball:'Running late? Talk trash to the other team?',football:'Running late? Talk some trash?',baseball:'Running late? Heckle the other team?'}
+};
+const VENUEX={hockey:'Northside Arena',soccer:'Riverside Park Pitch 2',rugby:'Memorial Fields',basketball:'Community Centre Gym',football:'Eastside Field 4',baseball:'Memorial Park Diamond'};
+function applyPH(){ const t=S.teams&&S.teams[S.current]; if(!t) return;
+  Object.entries(PH).forEach(([id,m])=>{ const el=document.getElementById(id); if(!el||!m[t.sport]) return; if(id==='chirpIn'&&isCap()) return; if(el.placeholder!==m[t.sport]) el.placeholder=m[t.sport]; });
+  const ag=document.getElementById('agPaste'); if(ag){ const v=VENUEX[t.sport], o=t.teams.filter(x=>x!==t.name); const p=`Thu Nov 27 8:30 PM vs ${o[0]||'Cold Ones'}, ${v}\nDec 4 9:45pm @ ${o[1]||'Top Shelf'}\n12/11 11:00 PM vs ${o[2]||'Sin Bin Sinners'}`; if(ag.placeholder!==p) ag.placeholder=p; } }
+new MutationObserver(()=>{ if(applyPH._q) return; applyPH._q=1; queueMicrotask(()=>{ applyPH._q=0; applyPH(); }); }).observe(document.documentElement,{childList:true,subtree:true});
+const CANCEL={hockey:['Weather','Rink closed','Ice not ready'],soccer:['Weather','Pitch waterlogged','Field closed'],rugby:['Weather','Pitch waterlogged','Field closed'],basketball:['Gym closed','Court double-booked','Weather'],football:['Weather','Field closed','Lightning'],baseball:['Rain-out','Diamond closed','Lightning']};
+function cancelReasons(t){ const base=[...(CANCEL[t.sport]||['Weather','Field closed']),'Not enough players','Other']; t.games.forEach(g=>{ if(g.cancelReason&&!base.includes(g.cancelReason)) base.splice(base.length-1,0,g.cancelReason); }); return base; }
+
+/* ---------- periods and a game clock in live scoring ---------- */
+const PERIODS={hockey:{n:3,max:4,name:i=>['1st','2nd','3rd','OT'][i]},soccer:{n:2,max:3,name:i=>['1st half','2nd half','Extra time'][i]},rugby:{n:2,max:3,name:i=>['1st half','2nd half','Extra time'][i]},
+  basketball:{n:4,max:7,name:i=>i<4?`Q${i+1}`:i===4?'OT':`OT${i-3}`},football:{n:2,max:3,name:i=>['1st half','2nd half','OT'][i]},baseball:{n:9,max:12,name:i=>`Inning ${i+1}`}};
+const perName=(t,i)=>PERIODS[t.sport].name(i||0);
+function clkSec(L){ const c=L.clk||{}; return Math.floor(((c.base||0)+(c.run?Date.now()-c.since:0))/1000); }
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function clkUsed(L){ const c=L.clk||{}; return !!(c.run||c.base); }
+setInterval(()=>{ const el=document.getElementById('lvClock'); if(!el) return; const t=S.teams[S.current]; if(t&&t.live) el.textContent=mmss(clkSec(t.live)); },250);
+
+/* ---------- milestones, worked out from the stats so nothing extra is stored ---------- */
+const MS={hockey:{stat:'g',one:'goal',many:'goals',steps:[1,5,10,15,20,25,30,40,50],feat:[[r=>r.g>=3,'🎩','Hat trick']],keep:['🧱','Shutout']},
+  soccer:{stat:'g',one:'goal',many:'goals',steps:[1,5,10,15,20,25],feat:[[r=>r.g>=3,'🎩','Hat trick'],[r=>r.g===2,'⚽','Brace']],keep:['🧤','Clean sheet']},
+  rugby:{stat:'tr',one:'try',many:'tries',steps:[1,5,10,15,20],feat:[[r=>r.tr>=3,'🎩','Try hat trick'],[r=>(r.con||0)+(r.pen||0)>=5,'🦶','Kicking clinic']]},
+  basketball:{stat:'pts',one:'point',many:'points',steps:[50,100,150,200,250,300,400,500],feat:[[r=>r.pts>=30,'🔥','30-point game'],[r=>r.pts>=20&&r.pts<30,'🏀','20-point game'],[r=>(r.reb||0)>=10&&r.pts>=10,'💪','Double-double']]},
+  football:{stat:'td',one:'touchdown',many:'touchdowns',steps:[1,5,10,15,20],feat:[[r=>r.td>=3,'🎩','3-touchdown game'],[r=>(r.int||0)>=2,'🦅','2-pick game']]},
+  baseball:{stat:'h',one:'hit',many:'hits',steps:[1,10,20,30,40,50],feat:[[r=>(r.hr||0)>=2,'💣','Multi-homer game'],[r=>(r.hr||0)===1,'💥','Home run'],[r=>(r.h||0)>=4,'🎯','4-hit game'],[r=>(r.rbi||0)>=5,'🧮','5-RBI game']]}};
+const ordn=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+function allMilestones(t){
+  const m=MS[t.sport], kp=SPORTS[t.sport].stats.keeper, out={};
+  const logged=t.games.filter(g=>g.final&&ours(t,g)&&(t.stats||{})[g.id]).sort((a,b)=>a.date.localeCompare(b.date));
+  const cum={}, gp={}, shut={};
+  logged.forEach(g=>{ const line=t.stats[g.id], list=(out[g.id]=[]);
+    Object.entries(line).forEach(([key,r])=>{ const k=key.startsWith('k:'), pid=k?key.slice(2):key, p=pById(t,pid); if(!p) return;
+      const isK=k||(kp&&!kp.both&&p.pos===kp.pos);
+      if(isK){ if(m.keep&&(Number(r[kp.against])||0)===0){ shut[pid]=(shut[pid]||0)+1; list.push({pid,e:m.keep[0],txt:shut[pid]===1?`First ${m.keep[1].toLowerCase()} of the season`:`${ordn(shut[pid])} ${m.keep[1].toLowerCase()} of the season`}); } return; }
+      gp[pid]=(gp[pid]||0)+1; if(gp[pid]===10||gp[pid]===20) list.push({pid,e:'🦾',txt:`${ordn(gp[pid])} game of the season`});
+      const b=cum[pid]||0, v=Number(r[m.stat])||0, a=b+v; cum[pid]=a;
+      m.steps.filter(s=>b<s&&a>=s).slice(-1).forEach(s=>list.push({pid,e:'🎉',txt:s===1?`First ${m.one} of the season`:`${ordn(s)} ${m.one} of the season`}));
+      const f=m.feat.find(([fn])=>fn(r)); if(f) list.push({pid,e:f[1],txt:f[2]});
+    });
+  });
+  return out;
+}
+function milestonesHtml(t,list){ return list.map(x=>{ const p=pById(t,x.pid); return p?`<div class="msrow"><span class="mse" aria-hidden="true">${x.e}</span><span><b>${esc(shortName(p))}</b> <span class="meta">${esc(x.txt)}</span></span></div>`:''; }).join(''); }
+const MSSEEN='hc-ms-seen'; const msSeen=()=>{ try{ return JSON.parse(localStorage.getItem(MSSEEN)||'[]'); }catch(e){ return []; } };
+function openMilestones(t,gid,auto){ const list=(allMilestones(t)[gid]||[]); if(!list.length) return;
+  if(auto){ const seen=msSeen(), key=t.id+'|'+gid; if(seen.includes(key)) return; seen.push(key); try{ localStorage.setItem(MSSEEN,JSON.stringify(seen.slice(-300))); }catch(e){} }
+  modalRoot().innerHTML=`<div class="overlay" data-act="close"><div class="modal" role="dialog" aria-modal="true" style="max-width:420px"><h2>🎉 Milestones</h2>
+    <div class="mslist">${milestonesHtml(t,list)}</div><div class="actions" style="justify-content:flex-end"><button class="btn primary" data-act="close">Nice</button></div></div></div>`; }
+
+/* ---------- play-by-play kept after the game ---------- */
+const _finishLive18=finishLive;
+finishLive=function(t,ot){ const L=t.live, gid=L&&L.gid, cfg=LIVE[t.sport];
+  const ev=L?L.ev.map(e=>{ const b=(e.side==='us'?cfg.us:cfg.them)[e.b]; return b?{p:e.p||0,c:e.c==null?null:e.c,s:e.side,l:b.l,pts:b.pts,pid:e.pid||null,a:e.a&&e.a.length?e.a:undefined,rbi:e.rbi||undefined}:null; }).filter(Boolean):[];
+  const r=_finishLive18(t,ot);
+  if(r==='ok'&&ev.length) (t.gev ||= {})[gid]={ev};
+  return r; };
+function pbpCard(t,g){ const G=(t.gev||{})[g.id]; if(!G||!G.ev||!G.ev.length) return '';
+  let us=0,th=0; const rows=G.ev.map(e=>{ if(e.s==='us') us+=e.pts||0; else th+=e.pts||0; return {...e,us,th}; }); const by={};
+  rows.forEach(e=>(by[e.p] ||= []).push(e));
+  const nm=id=>{ const p=pById(t,id); return p?esc(shortName(p)):''; };
+  return `<div class="card">${cardHd('Play by play')}<div class="pbp">${Object.keys(by).sort((a,b)=>a-b).map(k=>`<div class="pbph">${esc(perName(t,+k))}</div>${by[k].filter(e=>e.pts||e.s==='us').map(e=>`<div class="pbpr ${e.s}"><span class="pbpt">${e.c!=null?mmss(e.c):''}</span><span class="pbpx">${e.s==='us'?`<b>${esc(t.name)}</b>`:esc(oppOf(t,g))} · ${esc(e.l)}${e.pid?` · ${nm(e.pid)}`:''}${e.a?` <span class="meta">(${e.a.map(nm).join(', ')})</span>`:''}${e.rbi?` <span class="meta">· RBI ${nm(e.rbi)}</span>`:''}</span><span class="pbps">${e.pts?`${e.us}–${e.th}`:''}</span></div>`).join('')}`).join('')}</div></div>`; }
+
+/* ---------- team vote for the play of the season ---------- */
+function playVotes(t){ const out={}; Object.entries(t.pvotes||{}).forEach(([voter,v])=>{ if(v.season===t.season&&pById(t,v.pid)&&pById(t,voter)) (out[v.pid] ||= []).push({voter,note:v.note||''}); }); return out; }
+function playLeader(t){ const V=playVotes(t), e=Object.entries(V).sort((a,b)=>b[1].length-a[1].length); if(!e.length) return null; const top=e[0][1].length;
+  const who=e.filter(x=>x[1].length===top).map(x=>pById(t,x[0])); const note=(e[0][1].find(x=>x.note)||{}).note; return {who,n:top,note}; }
+const _badges18=badges;
+badges=function(t){ const out=_badges18(t), i=out.length-1, last=out[i], pk=(t.picks||{}).play, me=S.me[t.id]&&pById(t,S.me[t.id]);
+  const voteBtn=me?`<button class="link" data-act="playvote">${(t.pvotes||{})[me.id]&&(t.pvotes||{})[me.id].season===t.season?'Your vote':'Vote'}</button>`:'';
+  if(pk&&pById(t,pk.pid)){ last[4]=(isCap()?`<button class="link" data-act="pickplay">Change</button>`:voteBtn); last[3]=pk.note||'Captain’s pick'; return out; }
+  const L=playLeader(t);
+  if(L){ last[2]=L.who; last[3]=L.note?`${L.note} · ${L.n} vote${L.n>1?'s':''}`:`${L.n} vote${L.n>1?'s':''}`; if(last[3].length>30) last[3]=`${L.n} vote${L.n>1?'s':''}`; }
+  else last[3]='Team vote';
+  last[4]=isCap()?`<button class="link" data-act="pickplay">Pick</button>`:voteBtn;
+  return out; };
+function openPlayVote(t){ const me=pById(t,S.me[t.id]); if(!me){ toast('Tap your name on the Game tab first'); return; }
+  const A=AWARDS[t.sport], mine=((t.pvotes||{})[me.id]||{}), cur=mine.season===t.season?mine:{}, V=playVotes(t);
+  const stand=Object.entries(V).sort((a,b)=>b[1].length-a[1].length).map(([pid,vs])=>{ const p=pById(t,pid); return `<div class="pvrow"><b>${esc(shortName(p))}</b><span class="meta">${esc(vs.map(x=>x.note).filter(Boolean).slice(0,2).join(' · '))}</span><span class="pvn">${vs.length}</span></div>`; }).join('');
+  modalRoot().innerHTML=`<div class="overlay" data-act="close"><div class="modal" role="dialog" aria-modal="true" style="max-width:440px">
+    <h2>${A.play[0]} ${esc(A.play[1])}</h2><p class="meta" style="margin-top:-4px">One vote each. Pick who made the ${esc(A.play[2])} and say what happened.</p>
+    ${stand?`<div class="pvlist">${stand}</div>`:''}
+    <div class="pickgrid"><label class="meta" for="pvWho">Your vote</label><select class="inp" id="pvWho"><option value="">Choose a player</option>${sortPlayers(t,t.players).filter(p=>p.id!==me.id).map(p=>`<option value="${p.id}" ${cur.pid===p.id?'selected':''}>${esc(fullName(p))}</option>`).join('')}</select>
+    <label class="meta" for="pvNote">What happened</label><input class="inp" id="pvNote" maxlength="28" value="${esc(cur.note||'')}"></div>
+    <div class="err" id="err"></div>
+    <div class="actions" style="justify-content:flex-end">${cur.pid?'<button class="btn danger" data-act="playunvote">Take back vote</button>':''}<button class="btn" data-act="close">Cancel</button><button class="btn primary" data-act="playvotesave">Save vote</button></div></div></div>`; }
+
+/* ---------- player cards ---------- */
+function playerLine(t,line){ const f=SPORTS[t.sport].stats.fields; return f.filter(x=>Number(line[x[0]])).map(x=>`${line[x[0]]} ${x[2]}`).join(' · ')||'Played'; }
+function openPlayerCard(t,pid){ const p=pById(t,pid); if(!p) return;
+  const sp=SPORTS[t.sport], st=sp.stats, kp=st.keeper, isK=kp&&p.pos===kp.pos;
+  const ss=seasonStats(t), row=(isK&&!kp.both?ss.gk:ss.sk).find(r=>r.p.id===pid);
+  const cfg=isK&&!kp.both?kp:st, calc=cfg.calc||[];
+  let tiles=row?[['GP',row.gp],...calc.map(c=>[c[0],c[1](row,row.gp)]),...cfg.fields.map(f=>[f[2],row[f[0]]])]:[];
+  const cr=(t.past||[]).length?(isK&&!kp.both?careerStats(t).gk:careerStats(t).sk).find(r=>r.p.id===pid):null;
+  const logged=t.games.filter(g=>g.final&&ours(t,g)&&(t.stats||{})[g.id]).sort((a,b)=>a.date.localeCompare(b.date));
+  const n=logged.filter(g=>playedIn(t,g.id,pid)).length, att=logged.length?Math.round(n/logged.length*100):null;
+  if(tiles.length&&tiles.length<6&&att!=null) tiles.push(['Attend',att+'%']);
+  tiles=tiles.length>=6?tiles.slice(0,6):tiles.slice(0,3);   /* full rows only: 6 or 3 */
+  const won=badges(t).filter(b=>b[2].some(x=>x&&x.id===pid));
+  const MSALL=allMilestones(t), mine=logged.flatMap(g=>(MSALL[g.id]||[]).filter(x=>x.pid===pid).map(x=>({...x,g})));
+  const recent=logged.filter(g=>{ const l=t.stats[g.id]; return l[pid]||l['k:'+pid]; }).slice(-5).reverse();
+  const res=g=>{ const r=resultOf(t,g); return `<span class="pcres ${r.l}">${resLabel(t,g)} ${r.us}–${r.them}</span>`; };
+  modalRoot().innerHTML=`<div class="overlay" data-act="close"><div class="modal pcm" role="dialog" aria-modal="true" aria-label="${esc(fullName(p))}" style="max-width:440px">
+    <div class="pc">
+      <div class="pchd"><span class="pcnum" style="--tc:${teamCol(t,t.name)}">${p.num!=null?esc(String(p.num)):esc((p.first[0]||'')+(p.last[0]||''))}</span>
+        <div><div class="pcf">${esc(p.first)}${capTag(t,p)}</div><div class="pcl">${esc(p.last||p.first)}</div><div class="pcp">${esc(posName(t,p.pos))}${p.sub?' · Sub':''} · ${esc(t.name)}</div></div></div>
+      ${tiles.length?`<div class="pctiles">${tiles.map(([k,v])=>`<div><b>${esc(String(v))}</b><span>${esc(k)}</span></div>`).join('')}</div>`:'<p class="meta">No stats logged yet this season.</p>'}
+      <div class="pcline">${att!=null&&!tiles.some(x=>x[0]==='Attend')?`<span>📅 Played ${n} of ${logged.length} games (${att}%)</span>`:''}${cr&&cr.gp?`<span>🗂️ Career: ${cr.gp} games${cfg.fields[0]?` · ${cr[cfg.fields[0][0]]} ${esc(cfg.fields[0][2])}`:''}</span>`:''}</div>
+      ${won.length?`<div class="pcsec"><div class="pcsh">Awards this season</div><div class="pcaw">${won.map(b=>`<span class="pcchip">${b[0]} ${esc(b[1])}</span>`).join('')}</div></div>`:''}
+      ${mine.length?`<div class="pcsec"><div class="pcsh">Milestones</div>${mine.slice(-4).reverse().map(x=>`<div class="msrow"><span class="mse">${x.e}</span><span>${esc(x.txt)} <span class="meta">· vs ${esc(oppOf(t,x.g))}</span></span></div>`).join('')}</div>`:''}
+      ${recent.length?`<div class="pcsec"><div class="pcsh">Recent games</div>${recent.map(g=>{ const l=t.stats[g.id][pid]||t.stats[g.id]['k:'+pid]; return `<div class="pcg"><span class="meta">${esc(fmtDate(g.date))}</span><span class="pcgo">${g.home===t.name?'vs':'@'} ${esc(oppOf(t,g))}</span>${res(g)}<span class="pcgl">${esc(isK&&!kp.both?`${l.sv||0} SV · ${l[kp.against]||0} ${kp.against.toUpperCase()}`:playerLine(t,l))}</span></div>`; }).join('')}</div>`:''}
+    </div>
+    <div class="actions" style="justify-content:flex-end"><button class="btn" data-act="close">Close</button></div></div></div>`; }
+
+/* ---------- live scoring: floating assist panel, periods, clock, offline note ---------- */
+const _renderLive18=renderLive;
+renderLive=function(){ _renderLive18();
+  const t=team(), L=t.live; if(!L) return; L.per=L.per||0; L.clk=L.clk||{base:0,run:false,since:0};
+  const m=document.querySelector('.modal.live2'); if(!m) return;
+  const top=m.querySelector('.lvtop'), strip=m.querySelector('.lvstrip');
+  if(strip){ const fresh=UI.lvSheetFor!==UI.lvStrip.id; UI.lvSheetFor=UI.lvStrip.id; strip.classList.add('lvsheet'); if(fresh) strip.classList.add('in'); strip.setAttribute('role','dialog'); strip.setAttribute('aria-label','Add an assist'); m.appendChild(strip); }
+  else UI.lvSheetFor=null;
+  const P=PERIODS[t.sport], used=clkUsed(L);
+  top.querySelector('.lvhead').insertAdjacentHTML('afterend',`<div class="lvper">
+      <button class="lvm" data-act="lvper" data-v="-1" ${L.per<=0?'disabled':''} aria-label="Previous period">‹</button><span class="lvpn">${esc(perName(t,L.per))}</span><button class="lvm" data-act="lvper" data-v="1" ${L.per>=P.max-1?'disabled':''} aria-label="Next period">›</button>
+      <span class="lvclk ${L.clk.run?'run':''}" id="lvClock" aria-label="Game clock">${mmss(clkSec(L))}</span><button class="lvm lvcb" data-act="lvclk">${L.clk.run?'Pause':used?'Resume':'Start clock'}</button>
+      ${navigator.onLine?'':'<span class="lvoff">Offline · saved on this phone</span>'}</div>`);
+  /* stamp period and clock into the log */
+  m.querySelectorAll('.lvev').forEach(row=>{ const id=(row.querySelector('[data-act=lvdel]')||{}).dataset; const e=id&&L.ev.find(x=>x.id===id.v); if(!e) return;
+    row.querySelector('span').insertAdjacentHTML('afterbegin',`<span class="lvpt">${esc(perName(t,e.p||0))}${e.c!=null?' · '+mmss(e.c):''}</span> `); });
+};
+addEventListener('online',()=>{ if(document.querySelector('.modal.live2')) renderLive(); obFlushAll(); });
+addEventListener('offline',()=>{ if(document.querySelector('.modal.live2')) renderLive(); });
+const _extraAct2r18=extraAct2;
+extraAct2=function(act,v,el,t,e){
+  switch(act){
+    case 'lvq': case 'lvthem': { const before=t.live?t.live.ev.length:0; const r=_extraAct2r18(act,v,el,t,e); const L=t.live; if(L&&L.ev.length>before){ const ev=L.ev[L.ev.length-1]; ev.p=L.per||0; ev.c=clkUsed(L)?clkSec(L):null; save(); renderLive(); } return r; }
+    case 'lvper': { const L=t.live, P=PERIODS[t.sport]; const n=Math.max(0,Math.min(P.max-1,(L.per||0)+(+v))); if(n!==L.per){ L.per=n; L.clk={base:0,run:false,since:0}; } save(); renderLive(); return false; }
+    case 'lvclk': { const L=t.live, c=L.clk||(L.clk={base:0,run:false,since:0}); if(c.run){ c.base+=Date.now()-c.since; c.run=false; } else { c.since=Date.now(); c.run=true; } save(); renderLive(); return false; }
+    case 'lvfinish': { const gid=t.live&&t.live.gid; const r=_extraAct2r18(act,v,el,t,e); if(gid&&!t.live){ const g=t.games.find(x=>x.id===gid); if(g&&g.final) setTimeout(()=>openMilestones(t,gid,true),400); } return r; }
+    case 'playvote': openPlayVote(t); return false;
+    case 'playvotesave': { const me=S.me[t.id], pid=document.getElementById('pvWho').value, note=document.getElementById('pvNote').value.trim().slice(0,28);
+      if(!me) return false; if(!pid){ document.getElementById('err').textContent='Choose who gets your vote'; return false; }
+      (t.pvotes ||= {})[me]={pid,note,season:t.season}; closeModal(); toast('Vote saved'); return true; }
+    case 'playunvote': { const me=S.me[t.id]; if(t.pvotes) delete t.pvotes[me]; closeModal(); toast('Vote taken back'); return true; }
+    case 'pcard': openPlayerCard(t,v); return false;
+  }
+  return _extraAct2r18(act,v,el,t,e);
+};
+/* milestones after typing in stats by hand */
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-act=savestats]'); if(!b) return; const gid=b.dataset.v, t=team();
+  setTimeout(()=>{ if(!document.querySelector('.overlay')&&gid&&(t.stats||{})[gid]) openMilestones(t,gid,true); },60); });
+
+/* ---------- cloud: new tables ---------- */
+TBL.push(['game_events',['game_id','team_id'],'cap'],['play_votes',['team_id','season','voter_id'],'any']);
+const _rowsOf18=rowsOf;
+rowsOf=function(t){ const out=_rowsOf18(t); if(CLOUD.noNew) return out; const add=(tb,row)=>{ const pk=TBL.find(x=>x[0]===tb)[1]; (out[tb] ||= new Map()).set(pk.map(k=>row[k]).join('|'), row); };
+  Object.entries(t.gev||{}).forEach(([gid,d])=>add('game_events',{game_id:gid, team_id:t.id, data:d}));
+  Object.entries(t.pvotes||{}).forEach(([voter,v])=>{ if(pById(t,voter)&&pById(t,v.pid)) add('play_votes',{team_id:t.id, season:v.season, voter_id:voter, nominee_id:v.pid, note:v.note||null}); });
+  return out; };
+const _loadTeam18=loadTeam;
+loadTeam=async function(id){ const r=await _loadTeam18(id), sb=CLOUD.sb;
+  const [ge,pv]=await Promise.all([sb.from('game_events').select('*').eq('team_id',id), sb.from('play_votes').select('*').eq('team_id',id)]);
+  CLOUD.noNew=!!(ge.error||pv.error);   /* database not updated yet: leave these out rather than fail every save */
+  r.t.gev={}; (ge.data||[]).forEach(x=>r.t.gev[x.game_id]=x.data);
+  r.t.pvotes={}; (pv.data||[]).forEach(x=>r.t.pvotes[x.voter_id]={pid:x.nominee_id, note:x.note||'', season:x.season});
+  return r; };
+
+/* ---------- cloud: keep working offline, send everything when the connection comes back ---------- */
+const OBKEY='hc-outbox';
+const obAll=()=>{ try{ return JSON.parse(localStorage.getItem(OBKEY)||'{}'); }catch(e){ return {}; } };
+const obPut=o=>{ try{ localStorage.setItem(OBKEY,JSON.stringify(o)); }catch(e){} };
+const obHas=id=>((obAll()[id])||[]).length>0;
+const isNetErr=e=>!navigator.onLine||/fetch|network|load failed|timed out|offline/i.test(String(e&&(e.message||e)));
+async function runOp(sb,o){ const pk=TBL.find(x=>x[0]===o.tb)[1]; let q;
+  if(o.op==='ins'){ const {error}=await sb.from(o.tb).insert([o.row]); if(!error) return; if(!/duplicate|23505|already exists/i.test(error.message||'')&&error.code!=='23505') throw error; q=sb.from(o.tb).update(o.row); }
+  else if(o.op==='upd') q=sb.from(o.tb).update(o.row); else q=sb.from(o.tb).delete();
+  pk.forEach(k=>q=q.eq(k,o.row[k])); const {error}=await q; if(error) throw error; }
+syncTeam=async function(id){
+  if(CLOUD.busy){ CLOUD.again=true; return; }
+  const t=S.teams[id]; if(!t||!t.cloud) return;
+  CLOUD.busy=true;
+  const prev=CLOUD.synced[id]||{}, cur=rowsOf(t), sb=CLOUD.sb, ops=[];
+  for(const [tb,pk,gate] of TBL){ if(!gateOk(t,gate)) continue; const a=prev[tb]||new Map(), b=cur[tb]||new Map();
+    [...b].forEach(([k,r])=>{ if(!a.has(k)) ops.push({op:'ins',tb,row:r}); else if(!sameRow(a.get(k),r,tb)) ops.push({op:'upd',tb,row:r}); }); }
+  for(const [tb,pk,gate] of [...TBL].reverse()){ if(!gateOk(t,gate)) continue; const a=prev[tb]||new Map(), b=cur[tb]||new Map(); [...a].forEach(([k,r])=>{ if(!b.has(k)) ops.push({op:'del',tb,row:r}); }); }
+  const next={...prev}; TBL.forEach(([tb,,gate])=>{ if(gateOk(t,gate)) next[tb]=cur[tb]||new Map(); });
+  const queue=()=>{ const o=obAll(); o[id]=(o[id]||[]).concat(ops.slice(done)); obPut(o); CLOUD.synced[id]=next; setSyncBadge('offline'); };
+  let done=0;
+  try{
+    if(obHas(id)||!navigator.onLine){ queue(); if(navigator.onLine) obFlush(id); return; }
+    setSyncBadge('saving');
+    for(const o of ops){ await runOp(sb,o); done++; }
+    await syncBeer(t);
+    CLOUD.synced[id]=next; setSyncBadge('saved'); CLOUD.lastWrite=Date.now();
+  }catch(err){
+    if(isNetErr(err)){ queue(); }
+    else { setSyncBadge('error'); toast(`Couldn’t save that: ${friendlyErr(err)}. Reloading the latest.`); await refreshTeam(id,true); }
+  }finally{ CLOUD.busy=false; if(CLOUD.again){ CLOUD.again=false; syncTeam(S.current); } }
+};
+let _obBusy=false;
+async function obFlush(id,noRefresh){ if(_obBusy||!navigator.onLine||!CLOUD.sb) return; _obBusy=true; let ok=true;
+  try{ const all=obAll(), list=all[id]||[]; let i=0;
+    for(;i<list.length;i++){ try{ await runOp(CLOUD.sb,list[i]); }catch(err){ if(isNetErr(err)){ ok=false; break; } toast(`One offline change couldn’t be saved: ${friendlyErr(err)}`); } }
+    const left=list.slice(i), o=obAll(); if(left.length) o[id]=left; else delete o[id]; obPut(o);
+    if(!left.length){ setSyncBadge('saved'); CLOUD.lastWrite=Date.now(); toast('Back online. Everything’s saved'); }
+  } finally{ _obBusy=false; }
+  if(ok&&!obHas(id)&&!noRefresh) refreshTeam(id,true);
+}
+function obFlushAll(){ Object.keys(obAll()).forEach(id=>obFlush(id)); }
+setInterval(()=>{ if(navigator.onLine&&Object.keys(obAll()).length) obFlushAll(); },15000);
+setTimeout(obFlushAll,4000);
+const _refreshTeam18=refreshTeam;
+refreshTeam=async function(id,force){ if(!navigator.onLine) return; if(obHas(id)){ await obFlush(id); if(obHas(id)) return; } return _refreshTeam18(id,force); };
+const _setSyncBadge18=setSyncBadge;
+setSyncBadge=function(st){ _setSyncBadge18(st==='offline'?'error':st); if(st==='offline'){ const s=document.querySelector('footer .sync'); if(s){ s.className='sync offline'; const n=(obAll()[S.current]||[]).length; s.textContent=`Offline · ${n} change${n===1?'':'s'} waiting to save`; } } };
+/* send waiting offline changes before loading a team, so old data never flashes up */
+const _addCloudTeam18=addCloudTeam;
+addCloudTeam=async function(id,focus){ if(navigator.onLine&&obHas(id)&&!_obBusy){ await obFlush(id,true); } return _addCloudTeam18(id,focus); };
+/* the floating assist panel never hides the last tiles: add scroll room under them (nothing above moves) */
+const _renderLive18b=renderLive;
+renderLive=function(){ _renderLive18b(); const m=document.querySelector('.modal.live2'); if(m) m.classList.toggle('has-sheet',!!m.querySelector('.lvsheet')); };
 
 /* ---------- load state (after every helper exists) ---------- */
 try{ S=JSON.parse(localStorage.getItem(KEY)); }catch(e){ S=null; }
