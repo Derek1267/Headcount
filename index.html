@@ -749,6 +749,12 @@ nav.tabs{z-index:30}
 table.stats th:not(:first-child):not(.lnc) .arr{left:auto;right:100%;padding:0 2px 0 0}
 @media (max-width:600px){ .overlay .modal.live2 .lvev{height:52px} .overlay .modal.live2 .lvev>span{line-height:16px} .overlay .modal.live2 .lvlog{min-height:240px} }
 .faw{min-height:calc(37px + var(--fan,0) * 46px)}
+/* round 20: the side columns ride along under the tab bar; if one is taller than the screen it scrolls on its own */
+@media (min-width:1100px){
+  .g3 .g3s{top:calc(var(--navh,51px) + 14px);max-height:calc(100vh - var(--navh,51px) - 14px - var(--sidebelow,16px) - 8px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;border-radius:16px}
+  .g3 .g3s>.card:last-child{margin-bottom:0}
+  .g3 .g3s.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 48px),transparent);mask-image:linear-gradient(#000 calc(100% - 48px),transparent)}
+}
 .overlay .cardcols{display:block}
 @media (min-width:760px){
   .overlay .modal.recapm,.overlay .modal.pcm{max-width:820px!important;width:min(820px,calc(100vw - 48px))}
@@ -4470,6 +4476,12 @@ extraAct2=function(act,v,el,t,e){
     top=true; const p=_sp(t); top=false; if(!p) return h; const i=h.indexOf('<div class="card'); if(i<0) return h;
     return h.slice(0,i)+`<div class="toprange">${p}</div>`+h.slice(i); };
 })();
+
+/* ================= round 20: side columns stick just under the tab bar ================= */
+(function(){ const set=()=>{ const n=document.querySelector('nav.tabs'); if(!n||getComputedStyle(n).position!=='sticky') return; const h=Math.round(n.getBoundingClientRect().height+6); document.documentElement.style.setProperty('--navh',h+'px');
+    const g=document.querySelector('.g3'); if(g){ const below=Math.max(16,Math.round(document.documentElement.scrollHeight-(g.getBoundingClientRect().bottom+scrollY))); document.documentElement.style.setProperty('--sidebelow',below+'px'); } fade(); };
+  const fade=()=>document.querySelectorAll('.g3s').forEach(a=>{ a.classList.toggle('more', a.scrollHeight-a.clientHeight-a.scrollTop>4); if(!a._f){ a._f=1; a.addEventListener('scroll',()=>a.classList.toggle('more', a.scrollHeight-a.clientHeight-a.scrollTop>4),{passive:true}); } });
+  const _r20=render; render=function(){ const r=_r20.apply(this,arguments); set(); return r; }; addEventListener('resize',set); })();
 
 /* ---------- load state (after every helper exists) ---------- */
 try{ S=JSON.parse(localStorage.getItem(KEY)); }catch(e){ S=null; }

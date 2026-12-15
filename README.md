@@ -45,6 +45,7 @@ Use **Reset demo** at the bottom of the page to start fresh.
 - Play of the season goes to a team vote (one vote each, with a short note); the captain can still override
 - Tap any name for a player card: season stats, attendance, awards, milestones and recent games, all on one screen
 - Nothing jumps: the button you tap stays under your finger, and every stats table shares the same column widths
+- On a laptop the season list and standings ride along under the tab bar as you scroll
 - Example text in every box fits your sport
 - Lineups drawn on the real playing surface (rink, pitch, court, field or diamond). Pick a formation (soccer 4-4-2, 4-3-3, 3-5-2, 4-2-3-1, 5-3-2; rugby 15s/10s/7s; and more), or go Custom for exhibitions: drag players anywhere and add or rename spots. Hockey shows each line and D pair on the ice. Baseball keeps its batting order
 - One big "I'm in" button on phones, with a ring that fills as the team says yes
